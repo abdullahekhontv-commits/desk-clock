@@ -540,16 +540,17 @@ body{font-family:'Noto Serif Bengali','Kalpurush','Siyam Rupali',serif}
 .naspect .calgrid .now{min-width:1.9em}
 
 /* ===== v20: robot clock (round-display style, seconds ring around the screen) ===== */
-.v20{background:#0c1240;color:#fff;font-family:'Roboto Condensed','Noto Sans Bengali',sans-serif;font-weight:700}
-.v20 .batt{--bc:#bfefff;--bf:#7fe6ff;--bt:#fff}
+.v20{background:#2aa9ee;color:#fff;font-family:'Roboto Condensed','Noto Sans Bengali',sans-serif;font-weight:700}
+.v20 .batt{--bc:#fff;--bf:#7fe6ff;--bt:#fff;text-shadow:0 0 calc(.6*var(--u)) #0a3f86,0 0 calc(.3*var(--u)) #0a3f86}
 .v20 .sc{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;display:block}
 .v20 .sc text{font-family:'Roboto Condensed','Noto Sans Bengali',sans-serif;font-weight:700}
-.v20 .fe{position:absolute;left:calc(5*var(--w));right:calc(5*var(--w));top:calc(79.8*var(--u));height:calc(18.4*var(--u));display:grid;grid-template-columns:repeat(7,1fr);--fi:calc(7*var(--u));--pp:#0c1240;color:#fff}
-.v20 .fq{display:grid;grid-template-columns:auto auto;grid-template-areas:"l l" "i i" "h o";justify-content:center;justify-items:center;align-content:center;gap:calc(.3*var(--u)) calc(.6*var(--w));border-left:calc(.25*var(--u)) solid rgba(127,230,255,.25)}
+.v20 .fe{position:absolute;left:calc(5*var(--w));right:calc(5*var(--w));top:calc(79.6*var(--u));height:calc(18.2*var(--u));display:grid;grid-template-columns:repeat(7,1fr);--fi:calc(7*var(--u));--pp:#fff3d6;color:#3a2714;background:linear-gradient(#fff8e6,#fff0cf);border-radius:calc(2.2*var(--u));box-shadow:0 calc(.7*var(--u)) calc(1.8*var(--u)) rgba(70,35,5,.45),inset 0 0 0 calc(.35*var(--u)) #e3b86b}
+.v20 .fe:empty{display:none}
+.v20 .fq{display:grid;grid-template-columns:auto auto;grid-template-areas:"l l" "i i" "h o";justify-content:center;justify-items:center;align-content:center;gap:calc(.3*var(--u)) calc(.6*var(--w));border-left:calc(.25*var(--u)) solid rgba(120,80,30,.22)}
 .v20 .fq:first-child{border-left:0}
-.v20 .q1{grid-area:l;font-size:calc(3.8*var(--u));line-height:1;color:#7fe6ff}
-.v20 .fq:first-child .q1{color:#ffe27a}
-.v20 .q2{grid-area:i;color:#cfefff}
+.v20 .q1{grid-area:l;font-size:calc(3.8*var(--u));line-height:1;color:#1a6fc4}
+.v20 .fq:first-child .q1{color:#d4620a}
+.v20 .q2{grid-area:i;color:#3a2714}
 .v20 .q3{grid-area:h/h/o/o;font-size:calc(4.8*var(--u));line-height:1;white-space:nowrap}
 .v20 .q3 em{opacity:.6;font-size:.8em}
 .v20 .rg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4}
@@ -813,58 +814,73 @@ body{font-family:'Noto Serif Bengali','Kalpurush','Siyam Rupali',serif}
 </section>
 
 <section class="view v20 sans" data-name="রোবট ঘড়ি (সেকেন্ডের বৃত্ত)">
-  <svg class="sc" viewBox="0 0 217 100" preserveAspectRatio="xMidYMid meet">
+  <svg class="sc" viewBox="0 0 217 100" preserveAspectRatio="xMidYMid meet" xmlns:xlink="http://www.w3.org/1999/xlink">
     <defs>
-      <linearGradient id="rbWall" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="70"><stop offset="0" stop-color="#2eb0f5"/><stop offset="1" stop-color="#1578cf"/></linearGradient>
-      <linearGradient id="rbFloor" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="79"><stop offset="0" stop-color="#e3a964"/><stop offset="1" stop-color="#a9672d"/></linearGradient>
+      <linearGradient id="rbWall" gradientUnits="userSpaceOnUse" x1="0" y1="-6" x2="0" y2="66"><stop offset="0" stop-color="#34b6f7"/><stop offset="1" stop-color="#1b86d8"/></linearGradient>
+      <linearGradient id="rbFloor" gradientUnits="userSpaceOnUse" x1="0" y1="66" x2="0" y2="100"><stop offset="0" stop-color="#eab876"/><stop offset="1" stop-color="#bf7f3d"/></linearGradient>
       <pattern id="rbStr" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="7" height="10" fill="#fff"/></pattern>
-      <pattern id="rbPl" width="26" height="9" patternUnits="userSpaceOnUse"><rect width=".5" height="9" fill="#000" opacity=".18"/></pattern>
+      <pattern id="rbPl" width="26" height="18" patternUnits="userSpaceOnUse"><rect width=".5" height="9" fill="#000" opacity=".16"/><rect x="13" y="9" width=".5" height="9" fill="#000" opacity=".16"/><rect y="8.75" width="26" height=".5" fill="#000" opacity=".14"/><rect y="17.75" width="26" height=".5" fill="#000" opacity=".14"/></pattern>
+      <linearGradient id="rbSp1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff9a0a"/><stop offset="1" stop-color="#ffc61f"/></linearGradient>
+      <linearGradient id="rbSp2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb41c"/><stop offset="1" stop-color="#ffe45c"/></linearGradient>
+      <radialGradient id="rbSd" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#8d5a1c"/><stop offset=".55" stop-color="#5b3510"/><stop offset="1" stop-color="#341d07"/></radialGradient>
+      <g id="rbSunS"><path transform="rotate(0)" d="M-1.3 -2.5 L0 -6.3 L1.3 -2.5z" fill="#2f8a43"/><path transform="rotate(30)" d="M-1.3 -2.5 L0 -6.3 L1.3 -2.5z" fill="#3f9d4f"/><path transform="rotate(60)" d="M-1.3 -2.5 L0 -6.3 L1.3 -2.5z" fill="#2f8a43"/><path transform="rotate(90)" d="M-1.3 -2.5 L0 -6.3 L1.3 -2.5z" fill="#3f9d4f"/><path transform="rotate(120)" d="M-1.3 -2.5 L0 -6.3 L1.3 -2.5z" fill="#2f8a43"/><path transform="rotate(150)" d="M-1.3 -2.5 L0 -6.3 L1.3 -2.5z" fill="#3f9d4f"/><path transform="rotate(180)" d="M-1.3 -2.5 L0 -6.3 L1.3 -2.5z" fill="#2f8a43"/><path transform="rotate(210)" d="M-1.3 -2.5 L0 -6.3 L1.3 -2.5z" fill="#3f9d4f"/><path transform="rotate(240)" d="M-1.3 -2.5 L0 -6.3 L1.3 -2.5z" fill="#2f8a43"/><path transform="rotate(270)" d="M-1.3 -2.5 L0 -6.3 L1.3 -2.5z" fill="#3f9d4f"/><path transform="rotate(300)" d="M-1.3 -2.5 L0 -6.3 L1.3 -2.5z" fill="#2f8a43"/><path transform="rotate(330)" d="M-1.3 -2.5 L0 -6.3 L1.3 -2.5z" fill="#3f9d4f"/></g>
+      <g id="rbSunP"><path transform="rotate(0.00)" d="M0 -1.5 C1.45 -2.79 1.52 -4.81 0 -6.1 C-1.52 -4.81 -1.45 -2.79 0 -1.5z" fill="url(#rbSp1)" stroke="#d98200" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(22.50)" d="M0 -1.5 C1.45 -2.79 1.52 -4.81 0 -6.1 C-1.52 -4.81 -1.45 -2.79 0 -1.5z" fill="url(#rbSp1)" stroke="#d98200" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(45.00)" d="M0 -1.5 C1.45 -2.79 1.52 -4.81 0 -6.1 C-1.52 -4.81 -1.45 -2.79 0 -1.5z" fill="url(#rbSp1)" stroke="#d98200" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(67.50)" d="M0 -1.5 C1.45 -2.79 1.52 -4.81 0 -6.1 C-1.52 -4.81 -1.45 -2.79 0 -1.5z" fill="url(#rbSp1)" stroke="#d98200" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(90.00)" d="M0 -1.5 C1.45 -2.79 1.52 -4.81 0 -6.1 C-1.52 -4.81 -1.45 -2.79 0 -1.5z" fill="url(#rbSp1)" stroke="#d98200" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(112.50)" d="M0 -1.5 C1.45 -2.79 1.52 -4.81 0 -6.1 C-1.52 -4.81 -1.45 -2.79 0 -1.5z" fill="url(#rbSp1)" stroke="#d98200" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(135.00)" d="M0 -1.5 C1.45 -2.79 1.52 -4.81 0 -6.1 C-1.52 -4.81 -1.45 -2.79 0 -1.5z" fill="url(#rbSp1)" stroke="#d98200" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(157.50)" d="M0 -1.5 C1.45 -2.79 1.52 -4.81 0 -6.1 C-1.52 -4.81 -1.45 -2.79 0 -1.5z" fill="url(#rbSp1)" stroke="#d98200" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(180.00)" d="M0 -1.5 C1.45 -2.79 1.52 -4.81 0 -6.1 C-1.52 -4.81 -1.45 -2.79 0 -1.5z" fill="url(#rbSp1)" stroke="#d98200" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(202.50)" d="M0 -1.5 C1.45 -2.79 1.52 -4.81 0 -6.1 C-1.52 -4.81 -1.45 -2.79 0 -1.5z" fill="url(#rbSp1)" stroke="#d98200" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(225.00)" d="M0 -1.5 C1.45 -2.79 1.52 -4.81 0 -6.1 C-1.52 -4.81 -1.45 -2.79 0 -1.5z" fill="url(#rbSp1)" stroke="#d98200" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(247.50)" d="M0 -1.5 C1.45 -2.79 1.52 -4.81 0 -6.1 C-1.52 -4.81 -1.45 -2.79 0 -1.5z" fill="url(#rbSp1)" stroke="#d98200" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(270.00)" d="M0 -1.5 C1.45 -2.79 1.52 -4.81 0 -6.1 C-1.52 -4.81 -1.45 -2.79 0 -1.5z" fill="url(#rbSp1)" stroke="#d98200" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(292.50)" d="M0 -1.5 C1.45 -2.79 1.52 -4.81 0 -6.1 C-1.52 -4.81 -1.45 -2.79 0 -1.5z" fill="url(#rbSp1)" stroke="#d98200" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(315.00)" d="M0 -1.5 C1.45 -2.79 1.52 -4.81 0 -6.1 C-1.52 -4.81 -1.45 -2.79 0 -1.5z" fill="url(#rbSp1)" stroke="#d98200" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(337.50)" d="M0 -1.5 C1.45 -2.79 1.52 -4.81 0 -6.1 C-1.52 -4.81 -1.45 -2.79 0 -1.5z" fill="url(#rbSp1)" stroke="#d98200" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(11.25)" d="M0 -1.5 C1.25 -2.54 1.31 -4.16 0 -5.2 C-1.31 -4.16 -1.25 -2.54 0 -1.5z" fill="url(#rbSp2)" stroke="#e29a00" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(33.75)" d="M0 -1.5 C1.25 -2.54 1.31 -4.16 0 -5.2 C-1.31 -4.16 -1.25 -2.54 0 -1.5z" fill="url(#rbSp2)" stroke="#e29a00" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(56.25)" d="M0 -1.5 C1.25 -2.54 1.31 -4.16 0 -5.2 C-1.31 -4.16 -1.25 -2.54 0 -1.5z" fill="url(#rbSp2)" stroke="#e29a00" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(78.75)" d="M0 -1.5 C1.25 -2.54 1.31 -4.16 0 -5.2 C-1.31 -4.16 -1.25 -2.54 0 -1.5z" fill="url(#rbSp2)" stroke="#e29a00" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(101.25)" d="M0 -1.5 C1.25 -2.54 1.31 -4.16 0 -5.2 C-1.31 -4.16 -1.25 -2.54 0 -1.5z" fill="url(#rbSp2)" stroke="#e29a00" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(123.75)" d="M0 -1.5 C1.25 -2.54 1.31 -4.16 0 -5.2 C-1.31 -4.16 -1.25 -2.54 0 -1.5z" fill="url(#rbSp2)" stroke="#e29a00" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(146.25)" d="M0 -1.5 C1.25 -2.54 1.31 -4.16 0 -5.2 C-1.31 -4.16 -1.25 -2.54 0 -1.5z" fill="url(#rbSp2)" stroke="#e29a00" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(168.75)" d="M0 -1.5 C1.25 -2.54 1.31 -4.16 0 -5.2 C-1.31 -4.16 -1.25 -2.54 0 -1.5z" fill="url(#rbSp2)" stroke="#e29a00" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(191.25)" d="M0 -1.5 C1.25 -2.54 1.31 -4.16 0 -5.2 C-1.31 -4.16 -1.25 -2.54 0 -1.5z" fill="url(#rbSp2)" stroke="#e29a00" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(213.75)" d="M0 -1.5 C1.25 -2.54 1.31 -4.16 0 -5.2 C-1.31 -4.16 -1.25 -2.54 0 -1.5z" fill="url(#rbSp2)" stroke="#e29a00" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(236.25)" d="M0 -1.5 C1.25 -2.54 1.31 -4.16 0 -5.2 C-1.31 -4.16 -1.25 -2.54 0 -1.5z" fill="url(#rbSp2)" stroke="#e29a00" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(258.75)" d="M0 -1.5 C1.25 -2.54 1.31 -4.16 0 -5.2 C-1.31 -4.16 -1.25 -2.54 0 -1.5z" fill="url(#rbSp2)" stroke="#e29a00" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(281.25)" d="M0 -1.5 C1.25 -2.54 1.31 -4.16 0 -5.2 C-1.31 -4.16 -1.25 -2.54 0 -1.5z" fill="url(#rbSp2)" stroke="#e29a00" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(303.75)" d="M0 -1.5 C1.25 -2.54 1.31 -4.16 0 -5.2 C-1.31 -4.16 -1.25 -2.54 0 -1.5z" fill="url(#rbSp2)" stroke="#e29a00" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(326.25)" d="M0 -1.5 C1.25 -2.54 1.31 -4.16 0 -5.2 C-1.31 -4.16 -1.25 -2.54 0 -1.5z" fill="url(#rbSp2)" stroke="#e29a00" stroke-width=".14" stroke-linejoin="round"/><path transform="rotate(348.75)" d="M0 -1.5 C1.25 -2.54 1.31 -4.16 0 -5.2 C-1.31 -4.16 -1.25 -2.54 0 -1.5z" fill="url(#rbSp2)" stroke="#e29a00" stroke-width=".14" stroke-linejoin="round"/></g>
+      <g id="rbSunD"><circle r="2.55" fill="url(#rbSd)" stroke="#6b3d10" stroke-width=".3"/><circle r="2.1" fill="none" stroke="#a8721e" stroke-width=".18" opacity=".7"/><circle cx="-0.24" cy="0.22" r="0.16" fill="#24130a" opacity="0.9"/><circle cx="0.04" cy="-0.46" r="0.16" fill="#24130a" opacity="0.75"/><circle cx="0.35" cy="0.45" r="0.16" fill="#b88428" opacity="0.9"/><circle cx="-0.65" cy="-0.11" r="0.16" fill="#24130a" opacity="0.75"/><circle cx="0.62" cy="-0.40" r="0.17" fill="#24130a" opacity="0.9"/><circle cx="-0.21" cy="0.78" r="0.17" fill="#b88428" opacity="0.75"/><circle cx="-0.40" cy="-0.77" r="0.17" fill="#24130a" opacity="0.9"/><circle cx="0.88" cy="0.32" r="0.17" fill="#24130a" opacity="0.75"/><circle cx="-0.92" cy="0.38" r="0.17" fill="#b88428" opacity="0.9"/><circle cx="0.44" cy="-0.95" r="0.17" fill="#24130a" opacity="0.75"/><circle cx="0.33" cy="1.04" r="0.17" fill="#24130a" opacity="0.9"/><circle cx="-0.99" cy="-0.57" r="0.17" fill="#b88428" opacity="0.75"/><circle cx="1.16" cy="-0.26" r="0.18" fill="#24130a" opacity="0.9"/><circle cx="-0.71" cy="1.01" r="0.18" fill="#24130a" opacity="0.75"/><circle cx="-0.16" cy="-1.27" r="0.18" fill="#b88428" opacity="0.9"/><circle cx="1.01" cy="0.85" r="0.18" fill="#24130a" opacity="0.75"/><circle cx="-1.36" cy="0.06" r="0.18" fill="#24130a" opacity="0.9"/><circle cx="0.99" cy="-0.99" r="0.18" fill="#b88428" opacity="0.75"/><circle cx="-0.07" cy="1.44" r="0.18" fill="#24130a" opacity="0.9"/><circle cx="-0.95" cy="-1.13" r="0.18" fill="#24130a" opacity="0.75"/><circle cx="1.50" cy="0.20" r="0.18" fill="#b88428" opacity="0.9"/><circle cx="-1.27" cy="0.88" r="0.18" fill="#24130a" opacity="0.75"/><circle cx="0.35" cy="-1.54" r="0.18" fill="#24130a" opacity="0.9"/><circle cx="0.80" cy="1.40" r="0.19" fill="#b88428" opacity="0.75"/><circle cx="-1.57" cy="-0.50" r="0.19" fill="#24130a" opacity="0.9"/><circle cx="1.53" cy="-0.71" r="0.19" fill="#24130a" opacity="0.75"/><circle cx="-0.66" cy="1.58" r="0.19" fill="#b88428" opacity="0.9"/><circle cx="-0.59" cy="-1.64" r="0.19" fill="#24130a" opacity="0.75"/><circle cx="1.57" cy="0.83" r="0.19" fill="#24130a" opacity="0.9"/><circle cx="-1.75" cy="0.46" r="0.19" fill="#b88428" opacity="0.75"/><circle cx="0.99" cy="-1.55" r="0.19" fill="#24130a" opacity="0.9"/><circle cx="0.32" cy="1.84" r="0.19" fill="#24130a" opacity="0.75"/><circle cx="-1.50" cy="-1.16" r="0.19" fill="#b88428" opacity="0.9"/><circle cx="1.92" cy="-0.16" r="0.19" fill="#24130a" opacity="0.75"/><circle cx="-1.33" cy="1.43" r="0.19" fill="#24130a" opacity="0.9"/><circle cx="0.01" cy="-1.98" r="0.19" fill="#b88428" opacity="0.75"/><circle cx="1.35" cy="1.49" r="0.19" fill="#24130a" opacity="0.9"/><circle cx="-2.03" cy="-0.19" r="0.19" fill="#24130a" opacity="0.75"/><circle cx="1.64" cy="-1.25" r="0.19" fill="#b88428" opacity="0.9"/><circle cx="-0.37" cy="2.05" r="0.20" fill="#24130a" opacity="0.75"/><circle cx="-1.13" cy="-1.79" r="0.20" fill="#24130a" opacity="0.9"/><circle cx="2.06" cy="0.57" r="0.20" fill="#b88428" opacity="0.75"/><circle cx="-1.93" cy="0.99" r="0.20" fill="#24130a" opacity="0.9"/><circle cx="0.76" cy="-2.05" r="0.20" fill="#24130a" opacity="0.75"/><circle cx="0.83" cy="2.05" r="0.20" fill="#b88428" opacity="0.9"/><circle r="2.55" fill="none" stroke="#f3b64a" stroke-width=".14" opacity=".6"/></g>
     </defs>
-    <rect x="-500" y="-400" width="1220" height="410" fill="#0c1240"/>
-    <rect x="-500" y="10" width="1220" height="60" fill="url(#rbWall)"/>
-    <rect x="-500" y="10" width="1220" height="60" fill="url(#rbStr)" opacity=".05"/>
-    <rect x="-500" y="64.5" width="1220" height="5.5" fill="#1269b3"/>
-    <rect x="-500" y="70" width="1220" height="9" fill="url(#rbFloor)"/>
-    <rect x="-500" y="70" width="1220" height="9" fill="url(#rbPl)"/>
-    <rect x="-500" y="70" width="1220" height=".7" fill="#ffd9a1"/>
-    <rect x="-500" y="79" width="1220" height="400" fill="#0c1240"/>
-    <rect x="-500" y="78.8" width="1220" height=".5" fill="#7fe6ff" opacity=".5"/>
+    <rect x="-500" y="-400" width="1220" height="466.5" fill="url(#rbWall)"/>
+    <rect x="-500" y="-400" width="1220" height="460" fill="url(#rbStr)" opacity=".05"/>
+    <rect x="-500" y="60.6" width="1220" height="5.6" fill="#1269b3"/>
+    <rect x="-500" y="60.6" width="1220" height=".6" fill="#6fc3ff" opacity=".7"/>
+    <rect x="-500" y="66" width="1220" height="440" fill="url(#rbFloor)"/>
+    <rect x="-500" y="66" width="1220" height="440" fill="url(#rbPl)"/>
+    <rect x="-500" y="66" width="1220" height=".7" fill="#ffe3b4"/>
 
-    <text x="108.5" y="8.2" text-anchor="middle" font-size="7" fill="#fff" data-k="eds"></text>
-    <text x="163" y="19" font-size="4.4" fill="#ffd45c" data-k="ap"></text>
+    <text x="108.5" y="8.2" text-anchor="middle" font-size="7" fill="#fff" stroke="#0a3f86" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round" data-k="eds"></text>
+    <text x="163" y="19" font-size="4.4" fill="#ffe27a" stroke="#0a3f86" stroke-width=".9" paint-order="stroke" stroke-linejoin="round" data-k="ap"></text>
 
-    <g id="rbDig"><g transform="translate(50 13) scale(.38)"><polygon points="12,3 48,3 53,8 48,13 12,13 7,8" fill="#fff" opacity=".1"/><polygon points="54,11 59,16 59,44 54,49 49,44 49,16" fill="#fff" opacity=".1"/><polygon points="54,53 59,58 59,86 54,91 49,86 49,58" fill="#fff" opacity=".1"/><polygon points="12,87 48,87 53,92 48,97 12,97 7,92" fill="#fff" opacity=".1"/><polygon points="7,53 12,58 12,86 7,91 2,86 2,58" fill="#fff" opacity=".1"/><polygon points="7,11 12,16 12,44 7,49 2,44 2,16" fill="#fff" opacity=".1"/><polygon points="12,45 48,45 53,50 48,55 12,55 7,50" fill="#fff" opacity=".1"/><polygon id="rbS0a" points="12,3 48,3 53,8 48,13 12,13 7,8" fill="#8cf3ff" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS0b" points="54,11 59,16 59,44 54,49 49,44 49,16" fill="#4fd0f2" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS0c" points="54,53 59,58 59,86 54,91 49,86 49,58" fill="#2fb4e8" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS0d" points="12,87 48,87 53,92 48,97 12,97 7,92" fill="#a8f0ff" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS0e" points="7,53 12,58 12,86 7,91 2,86 2,58" fill="#44c3ee" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS0f" points="7,11 12,16 12,44 7,49 2,44 2,16" fill="#7fe6ff" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS0g" points="12,45 48,45 53,50 48,55 12,55 7,50" fill="#b5f7ff" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/></g><g transform="translate(75 13) scale(.38)"><polygon points="12,3 48,3 53,8 48,13 12,13 7,8" fill="#fff" opacity=".1"/><polygon points="54,11 59,16 59,44 54,49 49,44 49,16" fill="#fff" opacity=".1"/><polygon points="54,53 59,58 59,86 54,91 49,86 49,58" fill="#fff" opacity=".1"/><polygon points="12,87 48,87 53,92 48,97 12,97 7,92" fill="#fff" opacity=".1"/><polygon points="7,53 12,58 12,86 7,91 2,86 2,58" fill="#fff" opacity=".1"/><polygon points="7,11 12,16 12,44 7,49 2,44 2,16" fill="#fff" opacity=".1"/><polygon points="12,45 48,45 53,50 48,55 12,55 7,50" fill="#fff" opacity=".1"/><polygon id="rbS1a" points="12,3 48,3 53,8 48,13 12,13 7,8" fill="#8cf3ff" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS1b" points="54,11 59,16 59,44 54,49 49,44 49,16" fill="#4fd0f2" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS1c" points="54,53 59,58 59,86 54,91 49,86 49,58" fill="#2fb4e8" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS1d" points="12,87 48,87 53,92 48,97 12,97 7,92" fill="#a8f0ff" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS1e" points="7,53 12,58 12,86 7,91 2,86 2,58" fill="#44c3ee" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS1f" points="7,11 12,16 12,44 7,49 2,44 2,16" fill="#7fe6ff" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS1g" points="12,45 48,45 53,50 48,55 12,55 7,50" fill="#b5f7ff" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/></g><g transform="translate(113 13) scale(.38)"><polygon points="12,3 48,3 53,8 48,13 12,13 7,8" fill="#fff" opacity=".1"/><polygon points="54,11 59,16 59,44 54,49 49,44 49,16" fill="#fff" opacity=".1"/><polygon points="54,53 59,58 59,86 54,91 49,86 49,58" fill="#fff" opacity=".1"/><polygon points="12,87 48,87 53,92 48,97 12,97 7,92" fill="#fff" opacity=".1"/><polygon points="7,53 12,58 12,86 7,91 2,86 2,58" fill="#fff" opacity=".1"/><polygon points="7,11 12,16 12,44 7,49 2,44 2,16" fill="#fff" opacity=".1"/><polygon points="12,45 48,45 53,50 48,55 12,55 7,50" fill="#fff" opacity=".1"/><polygon id="rbS2a" points="12,3 48,3 53,8 48,13 12,13 7,8" fill="#ffe27a" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS2b" points="54,11 59,16 59,44 54,49 49,44 49,16" fill="#ff8fc7" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS2c" points="54,53 59,58 59,86 54,91 49,86 49,58" fill="#ff6fae" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS2d" points="12,87 48,87 53,92 48,97 12,97 7,92" fill="#ffd0e8" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS2e" points="7,53 12,58 12,86 7,91 2,86 2,58" fill="#ffb347" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS2f" points="7,11 12,16 12,44 7,49 2,44 2,16" fill="#ffe9a0" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS2g" points="12,45 48,45 53,50 48,55 12,55 7,50" fill="#ffc2e0" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/></g><g transform="translate(138 13) scale(.38)"><polygon points="12,3 48,3 53,8 48,13 12,13 7,8" fill="#fff" opacity=".1"/><polygon points="54,11 59,16 59,44 54,49 49,44 49,16" fill="#fff" opacity=".1"/><polygon points="54,53 59,58 59,86 54,91 49,86 49,58" fill="#fff" opacity=".1"/><polygon points="12,87 48,87 53,92 48,97 12,97 7,92" fill="#fff" opacity=".1"/><polygon points="7,53 12,58 12,86 7,91 2,86 2,58" fill="#fff" opacity=".1"/><polygon points="7,11 12,16 12,44 7,49 2,44 2,16" fill="#fff" opacity=".1"/><polygon points="12,45 48,45 53,50 48,55 12,55 7,50" fill="#fff" opacity=".1"/><polygon id="rbS3a" points="12,3 48,3 53,8 48,13 12,13 7,8" fill="#ffe27a" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS3b" points="54,11 59,16 59,44 54,49 49,44 49,16" fill="#ff8fc7" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS3c" points="54,53 59,58 59,86 54,91 49,86 49,58" fill="#ff6fae" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS3d" points="12,87 48,87 53,92 48,97 12,97 7,92" fill="#ffd0e8" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS3e" points="7,53 12,58 12,86 7,91 2,86 2,58" fill="#ffb347" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS3f" points="7,11 12,16 12,44 7,49 2,44 2,16" fill="#ffe9a0" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS3g" points="12,45 48,45 53,50 48,55 12,55 7,50" fill="#ffc2e0" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/></g></g>
-    <g id="rbCo"><rect x="103.2" y="23.5" width="4.8" height="4.8" rx="1.1" fill="#ffe27a"/><rect x="103.2" y="37.5" width="4.8" height="4.8" rx="1.1" fill="#ff8fc7"/></g>
+        <g id="rbDig"><g transform="translate(50 13) scale(.38)"><polygon points="12,3 48,3 53,8 48,13 12,13 7,8" fill="#fff" opacity=".1"/><polygon points="54,11 59,16 59,44 54,49 49,44 49,16" fill="#fff" opacity=".1"/><polygon points="54,53 59,58 59,86 54,91 49,86 49,58" fill="#fff" opacity=".1"/><polygon points="12,87 48,87 53,92 48,97 12,97 7,92" fill="#fff" opacity=".1"/><polygon points="7,53 12,58 12,86 7,91 2,86 2,58" fill="#fff" opacity=".1"/><polygon points="7,11 12,16 12,44 7,49 2,44 2,16" fill="#fff" opacity=".1"/><polygon points="12,45 48,45 53,50 48,55 12,55 7,50" fill="#fff" opacity=".1"/><polygon id="rbS0a" points="12,3 48,3 53,8 48,13 12,13 7,8" fill="#8cf3ff" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS0b" points="54,11 59,16 59,44 54,49 49,44 49,16" fill="#4fd0f2" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS0c" points="54,53 59,58 59,86 54,91 49,86 49,58" fill="#2fb4e8" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS0d" points="12,87 48,87 53,92 48,97 12,97 7,92" fill="#a8f0ff" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS0e" points="7,53 12,58 12,86 7,91 2,86 2,58" fill="#44c3ee" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS0f" points="7,11 12,16 12,44 7,49 2,44 2,16" fill="#7fe6ff" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS0g" points="12,45 48,45 53,50 48,55 12,55 7,50" fill="#b5f7ff" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/></g><g transform="translate(75 13) scale(.38)"><polygon points="12,3 48,3 53,8 48,13 12,13 7,8" fill="#fff" opacity=".1"/><polygon points="54,11 59,16 59,44 54,49 49,44 49,16" fill="#fff" opacity=".1"/><polygon points="54,53 59,58 59,86 54,91 49,86 49,58" fill="#fff" opacity=".1"/><polygon points="12,87 48,87 53,92 48,97 12,97 7,92" fill="#fff" opacity=".1"/><polygon points="7,53 12,58 12,86 7,91 2,86 2,58" fill="#fff" opacity=".1"/><polygon points="7,11 12,16 12,44 7,49 2,44 2,16" fill="#fff" opacity=".1"/><polygon points="12,45 48,45 53,50 48,55 12,55 7,50" fill="#fff" opacity=".1"/><polygon id="rbS1a" points="12,3 48,3 53,8 48,13 12,13 7,8" fill="#8cf3ff" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS1b" points="54,11 59,16 59,44 54,49 49,44 49,16" fill="#4fd0f2" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS1c" points="54,53 59,58 59,86 54,91 49,86 49,58" fill="#2fb4e8" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS1d" points="12,87 48,87 53,92 48,97 12,97 7,92" fill="#a8f0ff" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS1e" points="7,53 12,58 12,86 7,91 2,86 2,58" fill="#44c3ee" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS1f" points="7,11 12,16 12,44 7,49 2,44 2,16" fill="#7fe6ff" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS1g" points="12,45 48,45 53,50 48,55 12,55 7,50" fill="#b5f7ff" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/></g><g transform="translate(113 13) scale(.38)"><polygon points="12,3 48,3 53,8 48,13 12,13 7,8" fill="#fff" opacity=".1"/><polygon points="54,11 59,16 59,44 54,49 49,44 49,16" fill="#fff" opacity=".1"/><polygon points="54,53 59,58 59,86 54,91 49,86 49,58" fill="#fff" opacity=".1"/><polygon points="12,87 48,87 53,92 48,97 12,97 7,92" fill="#fff" opacity=".1"/><polygon points="7,53 12,58 12,86 7,91 2,86 2,58" fill="#fff" opacity=".1"/><polygon points="7,11 12,16 12,44 7,49 2,44 2,16" fill="#fff" opacity=".1"/><polygon points="12,45 48,45 53,50 48,55 12,55 7,50" fill="#fff" opacity=".1"/><polygon id="rbS2a" points="12,3 48,3 53,8 48,13 12,13 7,8" fill="#ffe27a" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS2b" points="54,11 59,16 59,44 54,49 49,44 49,16" fill="#ff8fc7" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS2c" points="54,53 59,58 59,86 54,91 49,86 49,58" fill="#ff6fae" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS2d" points="12,87 48,87 53,92 48,97 12,97 7,92" fill="#ffd0e8" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS2e" points="7,53 12,58 12,86 7,91 2,86 2,58" fill="#ffb347" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS2f" points="7,11 12,16 12,44 7,49 2,44 2,16" fill="#ffe9a0" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS2g" points="12,45 48,45 53,50 48,55 12,55 7,50" fill="#ffc2e0" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/></g><g transform="translate(138 13) scale(.38)"><polygon points="12,3 48,3 53,8 48,13 12,13 7,8" fill="#fff" opacity=".1"/><polygon points="54,11 59,16 59,44 54,49 49,44 49,16" fill="#fff" opacity=".1"/><polygon points="54,53 59,58 59,86 54,91 49,86 49,58" fill="#fff" opacity=".1"/><polygon points="12,87 48,87 53,92 48,97 12,97 7,92" fill="#fff" opacity=".1"/><polygon points="7,53 12,58 12,86 7,91 2,86 2,58" fill="#fff" opacity=".1"/><polygon points="7,11 12,16 12,44 7,49 2,44 2,16" fill="#fff" opacity=".1"/><polygon points="12,45 48,45 53,50 48,55 12,55 7,50" fill="#fff" opacity=".1"/><polygon id="rbS3a" points="12,3 48,3 53,8 48,13 12,13 7,8" fill="#ffe27a" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS3b" points="54,11 59,16 59,44 54,49 49,44 49,16" fill="#ff8fc7" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS3c" points="54,53 59,58 59,86 54,91 49,86 49,58" fill="#ff6fae" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS3d" points="12,87 48,87 53,92 48,97 12,97 7,92" fill="#ffd0e8" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS3e" points="7,53 12,58 12,86 7,91 2,86 2,58" fill="#ffb347" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS3f" points="7,11 12,16 12,44 7,49 2,44 2,16" fill="#ffe9a0" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/><polygon id="rbS3g" points="12,45 48,45 53,50 48,55 12,55 7,50" fill="#ffc2e0" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round" display="none"/></g></g>
+        <g id="rbCo"><rect x="103.2" y="23.5" width="4.8" height="4.8" rx="1.1" fill="#ffe27a"/><rect x="103.2" y="37.5" width="4.8" height="4.8" rx="1.1" fill="#ff8fc7"/></g>
 
+    <!-- rainbow (appears in the spray) -->
+    <g id="rbRb" opacity="0" fill="none" stroke-width="1.5">
+      <path d="M2 66 A17 17 0 0 1 36 66" stroke="#ff6b6b"/><path d="M3.5 66 A15.5 15.5 0 0 1 34.5 66" stroke="#ffb454"/><path d="M5 66 A14 14 0 0 1 33 66" stroke="#ffe66b"/><path d="M6.5 66 A12.5 12.5 0 0 1 31.5 66" stroke="#7be08b"/><path d="M8 66 A11 11 0 0 1 30 66" stroke="#6bc7ff"/>
+    </g>
     <!-- stool + plant -->
     <rect x="24" y="64.2" width="8" height="1.6" rx=".5" fill="#c98a4a"/>
     <rect x="24.8" y="65.8" width="1.2" height="4.2" fill="#a96c32"/><rect x="30" y="65.8" width="1.2" height="4.2" fill="#a96c32"/>
     <ellipse cx="16" cy="61.4" rx="5" ry="1" fill="#5a3a20"/>
     <g id="rbPlant" transform="translate(16 61.4)">
-      <path id="rbStem" fill="none" stroke="#3fbf62" stroke-width="1.4" stroke-linecap="round" d="M0 0 Q0 -2 0 -4"/>
-      <ellipse id="rbLf0" rx="3.2" ry="1.4" fill="#4fd276" display="none"/><ellipse id="rbLf1" rx="3.2" ry="1.4" fill="#3fbf62" display="none"/>
-      <ellipse id="rbLf2" rx="3.2" ry="1.4" fill="#4fd276" display="none"/><ellipse id="rbLf3" rx="3.2" ry="1.4" fill="#3fbf62" display="none"/>
-      <ellipse id="rbLf4" rx="3.2" ry="1.4" fill="#4fd276" display="none"/><ellipse id="rbLf5" rx="3.2" ry="1.4" fill="#3fbf62" display="none"/>
-      <g id="rbFl" transform="translate(0 -4)">
-        <circle id="rbBud" r="1.2" fill="#6fd68a"/>
-        <ellipse id="rbPt0" cx="0" cy="-3" rx="1.2" ry="2" fill="#ff7fb5" transform="rotate(0)" display="none"/><ellipse id="rbPt1" cx="0" cy="-3" rx="1.2" ry="2" fill="#ffb0d4" transform="rotate(45)" display="none"/><ellipse id="rbPt2" cx="0" cy="-3" rx="1.2" ry="2" fill="#ff7fb5" transform="rotate(90)" display="none"/><ellipse id="rbPt3" cx="0" cy="-3" rx="1.2" ry="2" fill="#ffb0d4" transform="rotate(135)" display="none"/><ellipse id="rbPt4" cx="0" cy="-3" rx="1.2" ry="2" fill="#ff7fb5" transform="rotate(180)" display="none"/><ellipse id="rbPt5" cx="0" cy="-3" rx="1.2" ry="2" fill="#ffb0d4" transform="rotate(225)" display="none"/><ellipse id="rbPt6" cx="0" cy="-3" rx="1.2" ry="2" fill="#ff7fb5" transform="rotate(270)" display="none"/><ellipse id="rbPt7" cx="0" cy="-3" rx="1.2" ry="2" fill="#ffb0d4" transform="rotate(315)" display="none"/>
-        <circle id="rbFc" r="1" fill="#ffd23f" display="none"/>
-      </g>
+      <path id="rbBr1" fill="none" stroke="#3fa65a" stroke-width="1" stroke-linecap="round" d="M0 0 L0 0"/>
+      <path id="rbBr2" fill="none" stroke="#3fa65a" stroke-width="1" stroke-linecap="round" d="M0 0 L0 0"/>
+      <path id="rbBr3" fill="none" stroke="#3fa65a" stroke-width="1" stroke-linecap="round" d="M0 0 L0 0"/>
+      <path id="rbStem" fill="none" stroke="#3fb25f" stroke-width="1.5" stroke-linecap="round" d="M0 0 Q0 -2 0 -4"/>
+      <ellipse id="rbLf0" rx="3.4" ry="1.5" fill="#4fd276" display="none"/><ellipse id="rbLf1" rx="3.4" ry="1.5" fill="#3fbf62" display="none"/>
+      <ellipse id="rbLf2" rx="3.4" ry="1.5" fill="#4fd276" display="none"/><ellipse id="rbLf3" rx="3.4" ry="1.5" fill="#3fbf62" display="none"/>
+      <ellipse id="rbLf4" rx="3.4" ry="1.5" fill="#4fd276" display="none"/><ellipse id="rbLf5" rx="3.4" ry="1.5" fill="#3fbf62" display="none"/>
+      <g id="rbFH0"><g id="rbFP0"><use xlink:href="#rbSunS"/><use xlink:href="#rbSunP"/><use xlink:href="#rbSunD"/></g><circle id="rbFB0" r="2.6" fill="#59b85e" stroke="#2f8a43" stroke-width=".35"/></g><g id="rbFH1"><g id="rbFP1"><use xlink:href="#rbSunS"/><use xlink:href="#rbSunP"/><use xlink:href="#rbSunD"/></g><circle id="rbFB1" r="2.6" fill="#59b85e" stroke="#2f8a43" stroke-width=".35"/></g><g id="rbFH2"><g id="rbFP2"><use xlink:href="#rbSunS"/><use xlink:href="#rbSunP"/><use xlink:href="#rbSunD"/></g><circle id="rbFB2" r="2.6" fill="#59b85e" stroke="#2f8a43" stroke-width=".35"/></g><g id="rbFH3"><g id="rbFP3"><use xlink:href="#rbSunS"/><use xlink:href="#rbSunP"/><use xlink:href="#rbSunD"/></g><circle id="rbFB3" r="2.6" fill="#59b85e" stroke="#2f8a43" stroke-width=".35"/></g>
     </g>
     <path d="M10.4 61.4 h11.2 l-1.5 8.6 h-8.2z" fill="#e0773a"/>
     <rect x="9.6" y="59.8" width="12.8" height="2.2" rx=".8" fill="#f08a48"/>
+    <rect x="10.4" y="64" width="11.2" height=".5" fill="#c9602a" opacity=".6"/>
 
     <!-- dustbin -->
     <path d="M37.4 59.6 h9.2 l-1.1 10.4 h-7z" fill="#8b99b8" stroke="#55648a" stroke-width=".5"/>
     <ellipse cx="42" cy="59.6" rx="4.6" ry="1.1" fill="#2a3556"/>
     <path d="M40 62 v6 M42 62 v6 M44 62 v6" stroke="#6f7ea3" stroke-width=".5"/>
 
-    <!-- bed -->
-    <rect x="184" y="46" width="3.4" height="24" rx="1" fill="#8a4a22"/>
-    <rect x="211" y="57" width="3" height="13" rx="1" fill="#8a4a22"/>
-    <rect x="184" y="62" width="30" height="3.2" rx=".8" fill="#a65a2a"/>
-    <rect x="186.5" y="59.2" width="25" height="3.8" rx="1.6" fill="#f4f1ff"/>
-    <ellipse cx="192" cy="57.6" rx="4.4" ry="2" fill="#fff"/>
+    <!-- swing set -->
+    <g transform="translate(-5 0)"><g id="rbFrame">
+      <path d="M190.6 31.6 L186.2 70 M190.6 31.6 L195 70 M211.4 31.6 L207 70 M211.4 31.6 L215.8 70" stroke="#8a4a22" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+      <path d="M190.6 31.6 L186.2 70 M211.4 31.6 L215.8 70" stroke="#b4692f" stroke-width=".5" stroke-linecap="round" fill="none" opacity=".7"/>
+      <path d="M188.2 52 L193 52 M209.2 52 L213.8 52" stroke="#8a4a22" stroke-width="1" stroke-linecap="round"/>
+      <rect x="187" y="30" width="28" height="2.6" rx="1.1" fill="#a65a2a"/><rect x="187" y="30" width="28" height=".8" rx=".4" fill="#c9783a"/>
+      <circle cx="197.4" cy="32.9" r=".9" fill="#d9d9e8" stroke="#7a7a96" stroke-width=".3"/><circle cx="204.6" cy="32.9" r=".9" fill="#d9d9e8" stroke="#7a7a96" stroke-width=".3"/>
+    </g>
+    <g id="rbSwg">
+      <path d="M197.4 33 L197.4 56 M204.6 33 L204.6 56" stroke="#f3e3b0" stroke-width=".7" stroke-linecap="round"/>
+      <rect x="194.4" y="56" width="13.2" height="1.9" rx=".9" fill="#e8a94f" stroke="#8a5a2b" stroke-width=".35"/>
+      <rect x="195.2" y="56.2" width="11.6" height=".5" rx=".25" fill="#ffd493" opacity=".8"/>
+    </g></g>
 
     <!-- ladder -->
     <g id="rbLad" transform="translate(172 0)">
@@ -873,16 +889,34 @@ body{font-family:'Noto Serif Bengali','Kalpurush','Siyam Rupali',serif}
     </g>
 
     <!-- fallen pieces -->
-    <g id="rbDeb"><polygon id="rbP0" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP1" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP2" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP3" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP4" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP5" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP6" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP7" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP8" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP9" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP10" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP11" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP12" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP13" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP14" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP15" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP16" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP17" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP18" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP19" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP20" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP21" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP22" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP23" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP24" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP25" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP26" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><polygon id="rbP27" points="12,3 48,3 53,8 48,13 12,13 7,8" display="none" stroke="#0b2a66" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/></g>
+    <g id="rbDeb"></g>
 
     <!-- robot -->
     <g id="rbR" transform="translate(201 56) scale(.75 .75) rotate(-90)">
       <g id="rbLegL"><rect x="-3.2" y="-3.4" width="2.4" height="3.4" rx="1" fill="#3a5a96"/><rect x="-3.8" y="-1.1" width="3.6" height="1.1" rx=".55" fill="#1d2f57"/></g>
       <g id="rbLegR"><rect x=".8" y="-3.4" width="2.4" height="3.4" rx="1" fill="#3a5a96"/><rect x=".2" y="-1.1" width="3.6" height="1.1" rx=".55" fill="#1d2f57"/></g>
+      <!-- backpack -->
+      <g id="rbPack">
+        <path id="rbPkP" d="M-9.9 -11.3 l1 -2.6 l1.6 2.2 l.9 -2.3 l1.4 2.7z" fill="#8cf3ff" stroke="#0b2a66" stroke-opacity=".5" stroke-width=".3" stroke-linejoin="round"/>
+        <path d="M-8.4 -11.3 l1.7 -2.8 l1.4 2.8z" fill="#ffe27a" stroke="#0b2a66" stroke-opacity=".5" stroke-width=".3" stroke-linejoin="round" transform="translate(-.4 .2)"/>
+        <rect x="-11.4" y="-11.4" width="6.4" height="9" rx="1.9" fill="#ff7a59" stroke="#b8442a" stroke-width=".45"/>
+        <path d="M-11.4 -8.8 q3.2 1.7 6.4 0" fill="none" stroke="#b8442a" stroke-width=".4"/>
+        <rect x="-11.4" y="-11.4" width="6.4" height="2.6" rx="1.4" fill="#ff9472" stroke="#b8442a" stroke-width=".45"/>
+        <rect x="-10" y="-6.2" width="3.6" height="2.4" rx=".7" fill="#e5603f" stroke="#b8442a" stroke-width=".3"/>
+        <circle cx="-8.2" cy="-10.1" r=".5" fill="#ffe27a"/>
+      </g>
       <rect x="-4.2" y="-9.6" width="8.4" height="6.6" rx="1.9" fill="#eef4ff" stroke="#34528a" stroke-width=".5"/>
+      <path d="M-4.1 -8.6 L-1.6 -3.2" stroke="#ff7a59" stroke-width=".7" stroke-linecap="round"/>
       <circle id="rbLt" cx="0" cy="-6.3" r=".95" fill="#5b6f9a"/>
       <g id="rbArmL"><rect x="-5.4" y="-8.7" width="2" height="6.9" rx="1" fill="#b9cdf2" stroke="#34528a" stroke-width=".4"/>
-        <g id="rbBag" display="none" transform="translate(-4.4 -1)"><g id="rbBagT"><path d="M-2.2 0 q-.6 3.2 .6 4.4 h3.2 q1.2 -1.2 .6 -4.4z" fill="#d9b98a" stroke="#8a6a3a" stroke-width=".4"/><path d="M-1.4 0 q1.4 -1.6 2.8 0" stroke="#8a6a3a" fill="none" stroke-width=".5"/></g></g></g>
+        <g id="rbBag" display="none" transform="translate(-4.4 -1.6)"><g id="rbBagT">
+          <path d="M-1 .2 C-2.2 -1.6 -.6 -2.6 0 -1 C.6 -2.6 2.2 -1.6 1 .2" fill="none" stroke="#5c70a0" stroke-width=".5" stroke-linecap="round"/>
+          <path d="M-1.1 .2 L1.1 .2 C3.4 1.3 3.8 3.1 3.3 4.7 C3 5.9 1.9 6.5 0 6.5 C-1.9 6.5 -3 5.9 -3.3 4.7 C-3.8 3.1 -3.4 1.3 -1.1 .2z" fill="#9db4de" fill-opacity=".38" stroke="#5c70a0" stroke-width=".4"/>
+          <g id="rbBagFill"></g>
+          <path d="M-3.3 4.7 C-3 5.9 -1.9 6.5 0 6.5 C1.9 6.5 3 5.9 3.3 4.7 C3.8 3.1 3.4 1.3 1.1 .2 L-1.1 .2 C-3.4 1.3 -3.8 3.1 -3.3 4.7z" fill="none" stroke="#5c70a0" stroke-width=".4"/>
+          <path d="M-2.5 1.6 C-2.8 2.8 -2.7 3.8 -2.4 4.4" stroke="#fff" stroke-opacity=".6" stroke-width=".4" fill="none" stroke-linecap="round"/>
+          <path d="M-1.4 .4 q1.4 -.9 2.8 0" fill="none" stroke="#e04a4a" stroke-width=".7" stroke-linecap="round"/>
+        </g></g></g>
       <g id="rbHd">
         <rect x="-3.9" y="-16" width="7.8" height="6.7" rx="2.3" fill="#eef4ff" stroke="#34528a" stroke-width=".5"/>
         <rect x="-3" y="-14.8" width="6.6" height="4" rx="1.5" fill="#12233f"/>
@@ -894,20 +928,16 @@ body{font-family:'Noto Serif Bengali','Kalpurush','Siyam Rupali',serif}
       <g id="rbCan" display="none" transform="translate(10 -12)"><g id="rbCanT">
         <rect x="-3" y="-2" width="6" height="4.4" rx=".9" fill="#43c07a" stroke="#1f7a49" stroke-width=".4"/>
         <path d="M3 -.2 L7 -3.6" stroke="#1f7a49" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M6.6 -5.1 L8.9 -3.9 L8.2 -2.1 L6.1 -3.1z" fill="#2f9b61" stroke="#1f7a49" stroke-width=".35" stroke-linejoin="round"/>
+        <path d="M7.3 -4.2 L7.9 -3.9 M7.1 -3.7 L7.7 -3.4" stroke="#cfffe3" stroke-width=".3"/>
         <path d="M-3 -1 q-2.4 .4 -2.4 2.6" fill="none" stroke="#1f7a49" stroke-width=".8"/></g></g>
     </g>
 
-    <!-- bed blanket (in front of the sleeping robot) -->
-    <path d="M195 55.6 q8 -1.6 16 .4 v7 h-16z" fill="#ff8fc7"/>
-    <path d="M195 55.6 q8 -1.6 16 .4" fill="none" stroke="#ffc2e0" stroke-width=".8"/>
+    <!-- life around the plant -->
+    <g id="rbLife"></g>
 
     <!-- effects -->
-    <g id="rbFx"><circle id="rbF0" fill="none" stroke="#fff" stroke-width="1.2" display="none"/><circle id="rbF1" fill="none" stroke="#fff" stroke-width="1.2" display="none"/><circle id="rbF2" fill="none" stroke="#fff" stroke-width="1.2" display="none"/><circle id="rbF3" fill="none" stroke="#fff" stroke-width="1.2" display="none"/><circle id="rbK0" fill="none" stroke="#ffe27a" stroke-width="1" display="none"/><circle id="rbK1" fill="none" stroke="#ffe27a" stroke-width="1" display="none"/><circle id="rbK2" fill="none" stroke="#ffe27a" stroke-width="1" display="none"/><circle id="rbK3" fill="none" stroke="#ffe27a" stroke-width="1" display="none"/><circle id="rbK4" fill="none" stroke="#ffe27a" stroke-width="1" display="none"/><circle id="rbK5" fill="none" stroke="#ffe27a" stroke-width="1" display="none"/><circle id="rbK6" fill="none" stroke="#ffe27a" stroke-width="1" display="none"/><circle id="rbK7" fill="none" stroke="#ffe27a" stroke-width="1" display="none"/><circle id="rbW0" r=".7" fill="#8fe3ff" display="none"/><circle id="rbW1" r=".7" fill="#8fe3ff" display="none"/><circle id="rbW2" r=".7" fill="#8fe3ff" display="none"/><circle id="rbW3" r=".7" fill="#8fe3ff" display="none"/><circle id="rbW4" r=".7" fill="#8fe3ff" display="none"/><circle id="rbW5" r=".7" fill="#8fe3ff" display="none"/></g>
-    <g id="rbZ" display="none">
-      <text id="rbZ0" x="190.5" y="50" font-size="4" fill="#fff" font-style="italic">z</text>
-      <text id="rbZ1" x="194.5" y="45" font-size="5.2" fill="#fff" font-style="italic">z</text>
-      <text id="rbZ2" x="199.5" y="39" font-size="6.6" fill="#fff" font-style="italic">z</text>
-    </g>
+    <g id="rbFx"></g>
   </svg>
   <div class="fe" data-h="fe"></div>
 </section>
@@ -1560,7 +1590,11 @@ function batt(){
 var RB = (function(){
   const view = document.querySelector('.v20');
   const Q = id => view.querySelector('#' + id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, at, par) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; };
   const DX = [50, 75, 113, 138], DY = 13, DS = .38, PARK = 172, BEDX = 181, BINX = 42, STX = 28;
+  const SWP = [196, 32.4], SWL = 23.6, SWA = 21, SWW = 1.9;           /* swing: pivot, rope length, amplitude (deg), angular speed */
+  const PX = 16, PY = 61.4;                                            /* plant pot position */
   const LX = DX.map(x => x - 4.5), ORDER = 'afbgecd', KEYS = 'abcdefg'.split('');
   const CEN = {};
   KEYS.forEach(k => { const p = SP[k].split(' ').map(s => s.split(',').map(Number)); CEN[k] = [p.reduce((a, q) => a + q[0], 0) / p.length, p.reduce((a, q) => a + q[1], 0) / p.length]; });
@@ -1570,20 +1604,47 @@ var RB = (function(){
   const lerp = (a, b, q) => a + (b - a) * q;
   const ease = q => q < .5 ? 2 * q * q : 1 - 2 * (1 - q) * (1 - q);
   const r2 = v => Math.round(v * 100) / 100;
+  const D2R = Math.PI / 180;
   const segs = ch => SEG[ch] || '';
   const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const digs = d => { const h = d.getHours() % 12 || 12, m = d.getMinutes(); return [h < 10 ? ' ' : '1', String(h % 10), String(Math.floor(m / 10)), String(m % 10)]; };
 
-  /* ---- element handles ---- */
-  const E = { seg: {}, pc: [], fl: [], sk: [], wt: [], lf: [], pt: [] };
-  ['rbR','rbLegL','rbLegR','rbArmL','rbArmR','rbHam','rbBag','rbBagT','rbCan','rbCanT','rbE1','rbE2','rbLt','rbLad','rbCo','rbZ','rbZ0','rbZ1','rbZ2','rbStem','rbFl','rbBud','rbFc'].forEach(id => E[id] = Q(id));
+  /* ---- element handles + pools of generated elements ---- */
+  const E = { seg: {}, pc: [], fl: [], sk: [], wt: [], ms: [], st: [], cf: [], nt: [], lf: [], bs: [], bee: [] };
+  ['rbR','rbLegL','rbLegR','rbArmL','rbArmR','rbHam','rbBag','rbBagT','rbBagFill','rbCan','rbCanT','rbE1','rbE2','rbLt','rbLad','rbCo','rbStem','rbBr1','rbBr2','rbBr3','rbSwg','rbRb','rbDeb','rbFx','rbLife'].forEach(id => E[id] = Q(id));
   for (let i = 0; i < 4; i++) KEYS.forEach(k => E.seg[i + k] = Q('rbS' + i + k));
-  for (let j = 0; j < 28; j++) E.pc.push(Q('rbP' + j));
-  for (let j = 0; j < 4; j++) E.fl.push(Q('rbF' + j));
-  for (let j = 0; j < 8; j++) E.sk.push(Q('rbK' + j));
-  for (let j = 0; j < 6; j++) E.wt.push(Q('rbW' + j));
+  for (let k = 0; k < 4; k++){ E['rbFH' + k] = Q('rbFH' + k); E['rbFP' + k] = Q('rbFP' + k); E['rbFB' + k] = Q('rbFB' + k); }
   for (let j = 0; j < 6; j++) E.lf.push(Q('rbLf' + j));
-  for (let j = 0; j < 8; j++) E.pt.push(Q('rbPt' + j));
+  const MAXP = 140, NW = 34, NM = 10, NS_ = 10, NC = 14, BS = 16;
+  for (let j = 0; j < MAXP; j++) E.pc.push(mk('polygon', { display:'none', stroke:'#0b2a66', 'stroke-opacity':.55, 'stroke-width':1.3, 'stroke-linejoin':'round' }, E.rbDeb));
+  for (let j = 0; j < 4; j++) E.fl.push(mk('circle', { fill:'none', stroke:'#fff', 'stroke-width':1.2, display:'none' }, E.rbFx));
+  for (let j = 0; j < 8; j++) E.sk.push(mk('circle', { fill:'none', stroke:'#ffe27a', 'stroke-width':1, display:'none' }, E.rbFx));
+  for (let j = 0; j < NM; j++) E.ms.push(mk('circle', { fill:'#e2f8ff', opacity:.2, display:'none' }, E.rbFx));
+  for (let j = 0; j < NW; j++) E.wt.push(mk('circle', { fill:'#8fe3ff', display:'none' }, E.rbFx));
+  for (let j = 0; j < NS_; j++) E.st.push(mk('path', { d:'M0 -1.6 L.38 -.38 L1.6 0 L.38 .38 L0 1.6 L-.38 .38 L-1.6 0 L-.38 -.38z', fill:'#fff6b0', display:'none' }, E.rbFx));
+  const CFC = ['#ffe27a', '#ff8fc7', '#8cf3ff', '#9bffb0', '#ffb347'];
+  for (let j = 0; j < NC; j++) E.cf.push(mk('rect', { x:-.55, y:-.3, width:1.1, height:.6, rx:.15, fill:CFC[j % 5], display:'none' }, E.rbFx));
+  for (let j = 0; j < 3; j++){ const g = mk('g', { display:'none' }, E.rbFx); mk('ellipse', { rx:.95, ry:.65, transform:'rotate(-22)', fill:'#fff' }, g); mk('path', { d:'M.82 -.15 V-3.6 q1.5 .2 1.8 1.8', fill:'none', stroke:'#fff', 'stroke-width':.38, 'stroke-linecap':'round' }, g); E.nt.push(g); }
+  /* bees */
+  for (let j = 0; j < 2; j++){
+    const g = mk('g', { display:'none' }, E.rbLife), w = mk('g', {}, g);
+    mk('ellipse', { cx:-.2, cy:-.95, rx:.85, ry:.5, fill:'#eaf8ff', opacity:.8, transform:'rotate(-25 -.2 -.95)' }, w);
+    mk('ellipse', { cx:.5, cy:-1, rx:.75, ry:.45, fill:'#eaf8ff', opacity:.7, transform:'rotate(15 .5 -1)' }, w);
+    mk('ellipse', { rx:1.25, ry:.82, fill:'#ffcf24', stroke:'#7a5400', 'stroke-width':.18 }, g);
+    mk('rect', { x:-.62, y:-.8, width:.36, height:1.6, fill:'#2a1b0a', opacity:.9 }, g); mk('rect', { x:.05, y:-.78, width:.36, height:1.56, fill:'#2a1b0a', opacity:.9 }, g);
+    mk('circle', { cx:1.3, cy:-.1, r:.52, fill:'#3a2410' }, g); mk('circle', { cx:1.5, cy:-.2, r:.12, fill:'#fff' }, g);
+    E.bee.push({ g: g, w: w });
+  }
+  /* bag contents: little coloured shards that pile up inside the rubbish bag (bottom row first) */
+  (function(){
+    const r = rng(7), rows = [4, 4, 3, 3, 2];
+    rows.forEach((n, ri) => { for (let c = 0; c < n; c++){
+      const x = (c - (n - 1) / 2) * 1.25 + (r() - .5) * .35, y = 5.2 - ri * 1.05 + (r() - .5) * .25, s = .55 + r() * .4, a = r() * 360;
+      const pts = [[-1.2, -.5], [1.1, -.7], [1.3, .5], [-.8, .7]].map(q => (q[0] * s + (r() - .5) * .3).toFixed(2) + ',' + (q[1] * s + (r() - .5) * .3).toFixed(2)).join(' ');
+      E.bs.push(mk('polygon', { points: pts, transform: `translate(${r2(x)} ${r2(y)}) rotate(${r2(a)})`, stroke:'#0b2a66', 'stroke-opacity':.55, 'stroke-width':.18, 'stroke-linejoin':'round', display:'none' }, E.rbBagFill)); } });
+  })();
+  const CFV = []; (function(){ const r = rng(99); for (let j = 0; j < NC; j++) CFV.push([(r() - .5) * 26, -10 - r() * 15, (r() - .5) * 900]); })();
 
   /* ---- cached DOM writes ---- */
   const C = {};
@@ -1593,8 +1654,53 @@ var RB = (function(){
 
   /* world position of a point given in the robot's own coordinates */
   function wp(R, lx, ly){
-    const c = Math.cos(R.a * Math.PI / 180), s = Math.sin(R.a * Math.PI / 180);
+    const c = Math.cos(R.a * D2R), s = Math.sin(R.a * D2R);
     return [R.x + R.f * .75 * (lx * c - ly * s), R.y + .75 * (lx * s + ly * c)];
+  }
+  const handPos = R => wp(R, -4.4 - 7 * Math.sin(R.aL * D2R), -8.2 + 7 * Math.cos(R.aL * D2R));
+  const bagMouth = R => wp(R, -4.4 - 6.6 * Math.sin(R.aL * D2R), -8.2 + 6.6 * Math.cos(R.aL * D2R));
+
+  /* ---- breaking a digit segment into many shards ---- */
+  const PT = {}; KEYS.forEach(k => PT[k] = SP[k].split(' ').map(s => s.split(',').map(Number)));
+  const area = pl => { let a = 0; for (let i = 0; i < pl.length; i++){ const p = pl[i], q = pl[(i + 1) % pl.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; };
+  const cent = pl => { let a = 0, cx = 0, cy = 0; for (let i = 0; i < pl.length; i++){ const p = pl[i], q = pl[(i + 1) % pl.length], cr = p[0] * q[1] - q[0] * p[1]; a += cr; cx += (p[0] + q[0]) * cr; cy += (p[1] + q[1]) * cr; } a /= 2; return a ? [cx / (6 * a), cy / (6 * a)] : pl[0]; };
+  const clipH = (pl, nx, ny, d) => { const o = []; for (let i = 0; i < pl.length; i++){ const a = pl[i], b = pl[(i + 1) % pl.length], da = nx * a[0] + ny * a[1] - d, db = nx * b[0] + ny * b[1] - d; if (da >= 0) o.push(a); if ((da >= 0) !== (db >= 0)){ const t = da / (da - db); o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } } return o; };
+  function shatter(k, n, rnd){
+    const ps = [PT[k]];
+    for (let g = 0; g < 40 && ps.length < n; g++){
+      let bi = 0, ba = 0; ps.forEach((p, i) => { const a = Math.abs(area(p)); if (a > ba){ ba = a; bi = i; } });
+      const p = ps[bi], c = cent(p), xs = p.map(q => q[0]), ys = p.map(q => q[1]);
+      const w = Math.max.apply(null, xs) - Math.min.apply(null, xs), h = Math.max.apply(null, ys) - Math.min.apply(null, ys);
+      const th = (w >= h ? 0 : Math.PI / 2) + (rnd() - .5) * 1.3, nx = Math.cos(th), ny = Math.sin(th);
+      const d = nx * c[0] + ny * c[1] + (rnd() - .5) * Math.max(w, h) * .22;
+      const A = clipH(p, nx, ny, d), B = clipH(p, -nx, -ny, -d);
+      if (A.length < 3 || B.length < 3 || Math.abs(area(A)) < 7 || Math.abs(area(B)) < 7) continue;
+      ps.splice(bi, 1, A, B);
+    }
+    return ps;
+  }
+
+  /* ---- the swing: its angle is a pure function of the clock, so the robot can hop off and on smoothly ---- */
+  function ampAt(now){
+    const Bn = Math.ceil((now + 1) / 60000) * 60000, Bp = Bn - 60000;
+    const Pn = getPlan(Bn), Pp = getPlan(Bp);
+    const tw = Pn ? Bn + Pn.t0 * 1000 : Infinity;                    /* the robot leaves the seat for the next minute change */
+    const tw0 = Pp ? Bp + Pp.t0 * 1000 : 0, te = Pp ? Bp + Pp.end * 1000 : 0;   /* ... and comes back to it */
+    const a0 = SWA * Math.exp(-Math.max(0, te - tw0) / 2200);
+    const on = n => a0 + (SWA - a0) * (1 - Math.exp(-Math.max(0, n - te) / 3500));
+    if (now >= tw) return on(tw) * Math.exp(-(now - tw) / 2200);
+    if (now >= te) return on(now);
+    return SWA * Math.exp(-Math.max(0, now - tw0) / 2200);
+  }
+  const swingPhi = now => ampAt(now) * Math.sin(SWW * now / 1000);
+  const seatXY = phi => { const L = SWL + 2.4, r = phi * D2R; return { x: SWP[0] - L * Math.sin(r), y: SWP[1] + L * Math.cos(r) }; };
+
+  /* ---- left-arm cycle for taking one segment out of the backpack and carrying it to the digit ---- */
+  function armBuild(q){
+    if (q < .28) return lerp(-150, -228, ease(q / .28));
+    if (q < .38) return -228;
+    if (q < .72) return lerp(-228, -125, ease((q - .38) / .34));
+    return lerp(-125, -150, (q - .72) / .28);
   }
 
   /* ---- the plan for one minute change (times in seconds, 0 = the moment the robot breaks the first digit) ---- */
@@ -1602,11 +1708,15 @@ var RB = (function(){
     const dO = digs(new Date(B - 1)), dN = digs(new Date(B)), mm = new Date(B).getMinutes();
     const ch = []; for (let i = 3; i >= 0; i--) if (dO[i] !== dN[i]) ch.push(i);
     if (!ch.length) return null;
-    const mk = sc => {
+    const mkp = sc => {
       const rnd = rng(Math.floor(B / 60000)), D = x => x * sc, S = [], dig = {}, pcs = [];
       let T = 0, strike = 0, first = true;
-      const add = (type, dur, o) => { const s = Object.assign({ type: type, t0: T, t1: T + D(dur) }, o); S.push(s); T = s.t1; return s; };
-      add('wake', 1.1, { f: 1, lad: { x: PARK } });
+      const addT = (type, d, o) => { const s = Object.assign({ type: type, t0: T, t1: T + d }, o); S.push(s); T = s.t1; return s; };
+      const add = (type, dur, o) => addT(type, D(dur), o);
+      let nSeg = 0; ch.forEach(i => nSeg += segs(dO[i]).length);
+      const perSeg = Math.max(2, Math.min(7, Math.floor(MAXP / Math.max(1, nSeg))));
+      const PER = .42;
+      add('wake', 1.1, { f: -1, lad: { x: PARK } });
       add('grab', .35, { f: -1, x0: BEDX, x1: BEDX - 2, lad: { x: PARK } });
       let cx = BEDX - 2;
       ch.forEach((i, n) => {
@@ -1618,13 +1728,18 @@ var RB = (function(){
         const tb = h.t0 + (h.t1 - h.t0) * .42;
         if (first){ strike = tb; first = false; }
         const sl = ORDER.split('').filter(k => segs(dN[i]).indexOf(k) >= 0), b0 = h.t1 + D(.1);
-        dig[i] = { tb: tb, sl: sl.map((k, j) => ({ k: k, t0: b0 + j * D(.16), t1: b0 + j * D(.16) + D(.32), r: (rnd() - .5) * 400 })) };
-        add('build', .1 + sl.length * .16 + .32 + .25, { x: lx, lad: { x: lx } });
+        dig[i] = { tb: tb, done: b0 + sl.length * D(PER), sl: sl.map((k, j) => ({ k: k, t0: b0 + j * D(PER), t1: b0 + (j + 1) * D(PER), r: (rnd() - .5) * 300 })) };
+        add('build', .1 + sl.length * PER + .3, { x: lx, lad: { x: lx }, di: i });
+        /* the old digit shatters into many small shards */
         segs(dO[i]).split('').forEach(k => {
-          const c = CEN[k], wx0 = DX[i] + c[0] * DS, wy0 = DY + c[1] * DS, vx = (rnd() - .5) * 12, vy0 = -rnd() * 6, yr = 67.5 + rnd() * .6, g = 95;
-          const tl = (-vy0 + Math.sqrt(vy0 * vy0 + 2 * g * (yr - wy0))) / g, vert = 'bcef'.indexOf(k) >= 0;
-          const rr = vert ? (rnd() < .5 ? 90 : -90) + (rnd() - .5) * 24 : (rnd() - .5) * 26;
-          pcs.push({ i: i, k: k, tb: tb, wx0: wx0, wy0: wy0, vx: vx, vy0: vy0, yr: yr, g: g, tl: tl, xr: wx0 + vx * tl, rr: rr, r0: rr + (rnd() - .5) * 360 });
+          const cnt = Math.min(5 + Math.floor(rnd() * 3), perSeg);
+          shatter(k, cnt, rnd).forEach(poly => {
+            const cc = cent(poly), wx0 = DX[i] + cc[0] * DS, wy0 = DY + cc[1] * DS;
+            const vx = (rnd() - .5) * 15 + (cc[0] - 30) * .16, vy0 = -1 - rnd() * 9, g = 95, yr = 67.2 + rnd() * 2.4;
+            const tl = (-vy0 + Math.sqrt(vy0 * vy0 + 2 * g * (yr - wy0))) / g, rr = (rnd() - .5) * 360, xl = wx0 + vx * tl;
+            pcs.push({ i: i, k: k, tb: tb, pts: poly.map(q => r2(q[0] - cc[0]) + ',' + r2(q[1] - cc[1])).join(' '), col: (i < 2 ? COLH : COLM)[k],
+              wx0: wx0, wy0: wy0, vx: vx, vy0: vy0, yr: yr, g: g, tl: tl, xl: xl, xr: xl + vx * .07, rr: rr, r0: rr + (rnd() - .5) * 900, b1: .9 + rnd() * 1.9, b2: .25 + rnd() * .5 });
+          });
         });
         if (n < ch.length - 1){
           add('descend', 1.1, { x: lx, lad: { x: lx } });
@@ -1636,51 +1751,59 @@ var RB = (function(){
       add('descend', 1.1, { x: lx, lad: { x: lx } });
       add('regrab', .3, { f: 1, x0: lx, x1: lx - 7, lad: { x: lx } });
       add('walk', Math.max(.7, (PARK - lx) / 26), { f: 1, x0: lx - 7, x1: PARK - 7, arms: 'fwd', lad: { c: 7 } });
-      /* clean up */
+      /* clean up: sweep the shards into the rubbish bag, group by group */
       pcs.sort((a, b) => b.xr - a.xr);
-      const n = pcs.length, stand = p => Math.min(p.xr + 5, PARK - 6), xs = pcs.map(stand), sp = D(Math.min(.38, 4.2 / n));
-      add('walk', Math.max(.4, Math.abs(PARK - 7 - xs[0]) / 30), { f: -1, x0: PARK - 7, x1: xs[0], tool: 'b', lad: { x: PARK } });
-      const p0 = T;
-      pcs.forEach((p, j) => { p.pk0 = p0 + j * sp + sp * .4; p.pk1 = p.pk0 + Math.max(D(.2), sp * .75); });
-      const pk = add('pick', 0, { f: -1, x0: xs[0], xs: xs, sp: sp, tool: 'b', lad: { x: PARK } });
-      pk.t1 = pk.t0 + n * sp + D(.3); T = pk.t1;
-      add('walk', Math.max(.5, Math.abs(xs[n - 1] - (BINX + 14)) / 30), { f: -1, x0: xs[n - 1], x1: BINX + 14, tool: 'b', lad: { x: PARK } });
-      const dmp = add('dump', 1.2, { f: -1, x: BINX + 14, tool: 'b', lad: { x: PARK } }), dstep = Math.min(.07, .5 / n);
-      pcs.forEach((p, j) => { p.dp0 = dmp.t0 + D(.15) + j * D(dstep); p.dp1 = p.dp0 + D(.45); });
-      add('walk', Math.max(.6, (BINX + 14 - STX) / 30), { f: -1, x0: BINX + 14, x1: STX, tool: 'c', lad: { x: PARK } });
+      const cls = [];
+      pcs.forEach(p => { const c = cls[cls.length - 1]; if (c && c.list[0].xr - p.xr < 5.5 && c.list.length < 16) c.list.push(p); else cls.push({ list: [p] }); });
+      cls.forEach(c => { c.x = Math.min(c.list.reduce((a, p) => a + p.xr, 0) / c.list.length + 4.2, PARK - 6); });
+      const np = pcs.length, sp = D(clamp(4 / np, .025, .07));
+      let px = PARK - 7;
+      cls.forEach(c => {
+        add('walk', Math.max(.28, Math.abs(px - c.x) / 32), { f: -1, x0: px, x1: c.x, tool: 'b', lad: { x: PARK } });
+        const m = c.list.length, st = addT('pick', D(.12) + m * sp + D(.34), { f: -1, x: c.x, tool: 'b', lad: { x: PARK } });
+        c.list.forEach((p, j) => { p.pk0 = st.t0 + D(.12) + j * sp; p.pk1 = p.pk0 + D(.26); });
+        px = c.x;
+      });
+      const bx = BINX + 11, bf = px > bx ? -1 : 1;
+      add('walk', Math.max(.5, Math.abs(px - bx) / 30), { f: bf, x0: px, x1: bx, tool: 'b', lad: { x: PARK } });
+      const dmp = add('dump', 1.4, { f: -1, x: bx, tool: 'b', lad: { x: PARK } }), dstep = Math.min(.05, .6 / np);
+      pcs.forEach((p, j) => { p.dp0 = dmp.t0 + D(.4) + j * D(dstep); p.dp1 = p.dp0 + D(.45); });
+      add('walk', Math.max(.6, (bx - STX) / 30), { f: -1, x0: bx, x1: STX, tool: 'c', lad: { x: PARK } });
       const w = add('water', 3.4, { f: -1, x: STX, tool: 'c', hop: D(.45), lad: { x: PARK } });
       const tg0 = w.t0 + D(.9), tg1 = w.t0 + D(3.0);
       add('walk', (BEDX - STX) / 34, { f: 1, x0: STX, x1: BEDX, run: 1, lad: { x: PARK } });
-      add('lie', 1.0, { f: 1, lad: { x: PARK } });
+      add('lie', 1.1, { f: 1, lad: { x: PARK } });
       /* make every time relative to the first break */
       const sh = v => v - strike;
       S.forEach(s => { s.t0 = sh(s.t0); s.t1 = sh(s.t1); });
-      Object.keys(dig).forEach(i => { dig[i].tb = sh(dig[i].tb); dig[i].sl.forEach(s => { s.t0 = sh(s.t0); s.t1 = sh(s.t1); }); });
+      Object.keys(dig).forEach(i => { const d = dig[i]; d.tb = sh(d.tb); d.done = sh(d.done); d.sl.forEach(s => { s.t0 = sh(s.t0); s.t1 = sh(s.t1); }); });
       pcs.forEach(p => { p.tb = sh(p.tb); p.pk0 = sh(p.pk0); p.pk1 = sh(p.pk1); p.dp0 = sh(p.dp0); p.dp1 = sh(p.dp1); });
       return { S: S, dig: dig, pcs: pcs, dO: dO, dN: dN, t0: S[0].t0, end: T - strike, tg0: sh(tg0), tg1: sh(tg1),
         pPrev: mm === 0 ? 1 : mm / 60, pNew: (mm + 1) / 60, reset: mm === 0, key: B };
     };
-    let P = mk(1); const tot = P.end - P.t0;
-    if (tot > 52) P = mk(52 / tot);
+    let P = mkp(1); const tot = P.end - P.t0;
+    if (tot > 52) P = mkp(52 / tot);
     return P;
   }
 
   /* ---- robot pose at time t ---- */
-  function robotAt(P, t){
+  function robotAt(P, t, B){
     const S = P.S; let s = S[S.length - 1];
     for (let i = 0; i < S.length; i++) if (t < S[i].t1){ s = S[i]; break; }
     const dur = s.t1 - s.t0, q = clamp(dur > 0 ? (t - s.t0) / dur : 1, 0, 1);
-    const R = { x: s.x === undefined ? 0 : s.x, y: 70, a: 0, f: s.f || 1, lL: 0, lR: 0, aL: 0, aR: 0, tool: s.tool || '', eyes: 1, tilt: 0 };
+    const R = { x: s.x === undefined ? 0 : s.x, y: 70, a: 0, f: s.f || 1, lL: 0, lR: 0, aL: 0, aR: 0, tool: s.tool || '', eyes: 1, tilt: 0, seat: 0 };
     let lad;
     switch (s.type){
-      case 'wake': { const e = ease(q); R.x = lerp(201, BEDX, e); R.y = lerp(56, 70, e) - 9 * Math.sin(Math.PI * e); R.a = lerp(-90, 0, e); R.f = 1; R.aL = R.aR = lerp(-20, 0, e); R.eyes = q > .3 ? 1 : 0; break; }
+      case 'wake': { const e = ease(q), sp = seatXY(swingPhi(B + s.t0 * 1000)), ph = swingPhi(B + s.t0 * 1000);
+        R.x = lerp(sp.x, BEDX, e); R.y = lerp(sp.y, 70, e) - 9 * Math.sin(Math.PI * e); R.a = lerp(-ph, 0, e); R.f = -1;
+        R.aL = R.aR = lerp(-172, 0, e); R.lL = R.lR = lerp(-60, 0, e); break; }
       case 'grab': R.x = lerp(s.x0, s.x1, ease(q)); R.aL = R.aR = lerp(0, -70, q); break;
       case 'walk': {
         R.x = lerp(s.x0, s.x1, q);
         const sp = s.run ? 16 : 11, w = Math.sin(t * sp);
         R.lL = 30 * w; R.lR = -30 * w;
-        if (s.arms === 'fwd') R.aL = R.aR = -70; else { R.aL = -28 * w; R.aR = 28 * w; }
-        if (s.run) R.a = 8;
+        if (s.arms === 'fwd') R.aL = R.aR = -70; else if (s.tool === 'b'){ R.aL = -75 + 3 * w; R.aR = 28 * w; } else { R.aL = -28 * w; R.aR = 28 * w; }
+        if (s.run){ R.a = 8; R.aL = -60 - 25 * w; R.aR = -60 + 25 * w; }
         R.y = 70 - Math.abs(w) * (s.run ? 1 : .5);
         break; }
       case 'place': R.x = lerp(s.x0, s.x1, ease(q)); R.f = q < .75 ? -1 : 1; R.aL = R.aR = lerp(-70, -160, q); break;
@@ -1694,41 +1817,50 @@ var RB = (function(){
         else R.aR = lerp(-80, -100, (q - .42) / .58);
         if (q > .3 && q < .55) R.a = 6;
         break; }
-      case 'build': R.y = 44; R.f = 1; R.tool = 'h'; R.aL = -150; R.aR = -105 + 38 * Math.sin(t * 13); break;
+      case 'build': {
+        R.y = 44; R.f = 1; R.tool = 'h'; R.aL = -150; R.aR = -105 + 38 * Math.sin(t * 13);
+        const dg = P.dig[s.di];
+        if (dg) for (let j = 0; j < dg.sl.length; j++){ const pc = dg.sl[j]; if (t >= pc.t0 && t < pc.t1){ R.aL = armBuild((t - pc.t0) / (pc.t1 - pc.t0)); break; } }
+        break; }
       case 'regrab': R.x = lerp(s.x0, s.x1, ease(q)); R.aL = R.aR = -70; break;
       case 'pick': {
-        const el = Math.max(0, t - s.t0), j = Math.min(s.xs.length - 1, Math.floor(el / s.sp)), u = clamp((el - j * s.sp) / s.sp, 0, 1);
-        const xp = j ? s.xs[j - 1] : s.x0;
-        R.x = u < .5 ? lerp(xp, s.xs[j], u / .5) : s.xs[j];
-        R.aL = R.aR = -40; R.a = 24 * Math.sin(Math.PI * u);
-        if (u < .5){ const w = Math.sin(t * 14); R.lL = 28 * w; R.lR = -28 * w; }
+        const el = Math.max(0, t - s.t0);
+        R.aL = -78 + 4 * Math.sin(t * 9); R.aR = -55 + 38 * Math.sin(t * 17); R.a = 16 + 6 * Math.sin(t * 8);
+        R.lL = 8 * Math.sin(t * 8); R.lR = -8 * Math.sin(t * 8);
         break; }
-      case 'dump': R.aL = lerp(-40, -150, ease(clamp(q * 3, 0, 1))); R.aR = -20; R.a = 8; R.tilt = lerp(0, 70, clamp((q - .15) * 3, 0, 1)); break;
+      case 'dump': R.aL = lerp(-78, -142, ease(clamp(q * 3, 0, 1))); R.aR = -20; R.a = 6; R.tilt = lerp(0, 80, ease(clamp((q - .2) * 2.2, 0, 1))); break;
       case 'water': {
         R.aR = -125; R.aL = -20; R.a = 4;
         const up = clamp((t - s.t0) / s.hop, 0, 1), dn = clamp((t - (s.t1 - s.hop)) / s.hop, 0, 1);
         R.y = dn > 0 ? lerp(64.2, 70, ease(dn)) - 2 * Math.sin(Math.PI * dn) : lerp(70, 64.2, ease(up)) - 3 * Math.sin(Math.PI * up);
-        R.tilt = 38 * ease(clamp((t - P.tg0 + .35) / .5, 0, 1)) * (1 - clamp((t - P.tg1) / .4, 0, 1));
+        R.tilt = 52 * ease(clamp((t - P.tg0 + .35) / .5, 0, 1)) * (1 - clamp((t - P.tg1) / .4, 0, 1));
         break; }
-      case 'lie': { const e = ease(q); R.x = lerp(BEDX, 201, e); R.y = lerp(70, 56, e) - 8 * Math.sin(Math.PI * e); R.a = lerp(0, -90, e); R.f = 1; R.eyes = q < .7 ? 1 : 0; break; }
+      case 'lie': { const e = ease(q), n1 = B + s.t1 * 1000, ph = swingPhi(n1), sp = seatXY(ph);
+        R.x = lerp(BEDX, sp.x, e); R.y = lerp(70, sp.y, e) - 10 * Math.sin(Math.PI * e); R.a = lerp(0, -ph, e); R.f = q < .55 ? 1 : -1;
+        R.aL = R.aR = lerp(-60, -172, e); R.lL = R.lR = lerp(0, -60, e); break; }
     }
     if (s.lad.c !== undefined) lad = R.x + s.lad.c; else lad = s.lad.x;
     R.lad = lad;
     if (s.type === 'climb' || s.type === 'descend' || s.type === 'hit' || s.type === 'build') R.tool = 'h';
     return R;
   }
-  const LYING = { x: 201, y: 56, a: -90, f: 1, lL: 0, lR: 0, aL: -5, aR: -5, tool: '', eyes: 0, tilt: 0, lad: PARK };
+  /* the robot sitting on the swing, pumping its legs */
+  function seated(now){
+    const ph = swingPhi(now), sp = seatXY(ph), cv = Math.cos(SWW * now / 1000);
+    return { x: sp.x, y: sp.y, a: -ph, f: -1, lL: -58 - 30 * cv, lR: -58 - 30 * cv, aL: -172, aR: -172, tool: '', eyes: 1, tilt: 0, lad: PARK, seat: 1 };
+  }
 
-  function applyRobot(R){
+  function applyRobot(R, now){
     tf(E.rbR, 'r', `translate(${r2(R.x)} ${r2(R.y)}) scale(${R.f * .75} .75) rotate(${r2(R.a)})`);
     tf(E.rbLegL, 'll', `rotate(${r2(R.lL)} -2 -3.2)`); tf(E.rbLegR, 'lr', `rotate(${r2(R.lR)} 2 -3.2)`);
     tf(E.rbArmL, 'al', `rotate(${r2(R.aL)} -4.4 -8.2)`); tf(E.rbArmR, 'ar', `rotate(${r2(R.aR)} 4.4 -8.2)`);
     show(E.rbHam, 'th', R.tool === 'h'); show(E.rbBag, 'tb', R.tool === 'b'); show(E.rbCan, 'tc', R.tool === 'c');
-    tf(E.rbBagT, 'bt', `rotate(${r2(R.tilt)})`); tf(E.rbCanT, 'ct', `rotate(${r2(R.tilt)})`);
-    const ry = R.eyes ? '.95' : '.12'; at(E.rbE1, 'e1', 'ry', ry); at(E.rbE2, 'e2', 'ry', ry);
+    tf(E.rbBagT, 'bt', `rotate(${r2(R.tilt - R.aL)})`); tf(E.rbCanT, 'ct', `rotate(${r2(R.tilt)})`);
+    const ry = R.eyes && (now % 4300) > 150 ? '.95' : '.12'; at(E.rbE1, 'e1', 'ry', ry); at(E.rbE2, 'e2', 'ry', ry);
     at(E.rbLt, 'lt', 'fill', R.eyes ? '#ffb23e' : '#5b6f9a');
-    tf(E.rbLad, 'ld', `translate(${r2(R.lad)} ${R.tool === 'x' ? 0 : 0})`);
+    tf(E.rbLad, 'ld', `translate(${r2(R.lad)} 0)`);
   }
+  const swingApply = now => tf(E.rbSwg, 'sw', `rotate(${r2(swingPhi(now))} ${SWP[0]} ${SWP[1]})`);
 
   /* ---- digits ---- */
   const SC = {};
@@ -1742,23 +1874,38 @@ var RB = (function(){
   }
   function litStatic(i, ch){ const s = segs(ch); KEYS.forEach(k => setSeg(i, k, s.indexOf(k) >= 0)); }
 
-  /* ---- plant ---- */
-  function plantTo(p){
-    const key = Math.round(p * 500); if (C.plant === key) return; C.plant = key;
-    const H = 3.5 + 25 * Math.pow(p, .85), b = clamp((p - .4) / .55, 0, 1), cxs = .9 + H * .06;
-    E.rbStem.setAttribute('d', `M0 0 Q${r2(cxs)} ${r2(-H * .5)} 0 ${r2(-H)}`);
+  /* ---- the sunflowers ---- */
+  const FD = [ { x: .6, y: -1, s: 1.05, t: 0, dr: 9 }, { x: -9.2, y: -.70, s: .9, t: .36, dr: -20 }, { x: 9.6, y: -.55, s: .82, t: .27, dr: 22 }, { x: -5.6, y: -.36, s: .72, t: .15, dr: -18 } ];
+  const FW = [[PX, PY - 25], [PX - 9, PY - 18], [PX + 9, PY - 15], [PX - 5, PY - 10]];
+  const PG = { key: -1, H: 24, pe: .7 };
+  function plantShape(p){
+    const key = Math.round(p * 500); if (PG.key === key) return; PG.key = key;
+    const pe = .38 + .62 * p, H = 15 + 17 * Math.pow(pe, .8), cxs = 1.1 + H * .05;
+    PG.pe = pe; PG.H = H;
+    E.rbStem.setAttribute('d', `M0 0 Q${r2(cxs)} ${r2(-H * .5)} ${FD[0].x} ${r2(-H)}`);
+    const qd = t => [2 * (1 - t) * t * cxs + t * t * FD[0].x, -H * (2 * (1 - t) * t * .5 + t * t)];
+    FD.forEach((f, k) => {
+      f.px = f.x * (k ? .9 + .1 * pe : 1); f.py = f.y * H;
+      if (k){ const a = qd(f.t); E['rbBr' + k].setAttribute('d', `M${r2(a[0])} ${r2(a[1])} Q${r2(a[0])} ${r2(f.py + (a[1] - f.py) * .3)} ${r2(f.px)} ${r2(f.py)}`); }
+    });
+    const lk = .72 + .28 * pe;
     for (let n = 0; n < 3; n++){
-      const sc = clamp((p - .05 - .18 * n) / .2, 0, 1), t = .28 + .22 * n, tl = t - .05;
-      const px = 2 * (1 - t) * t * cxs, py = -H * t, qx = 2 * (1 - tl) * tl * cxs, qy = -H * tl;
-      E.lf[2 * n].setAttribute('display', sc > 0 ? 'inline' : 'none'); E.lf[2 * n + 1].setAttribute('display', sc > 0 ? 'inline' : 'none');
-      E.lf[2 * n].setAttribute('transform', `translate(${r2(px)} ${r2(py)}) rotate(-32) scale(${r2(sc)}) translate(3 0)`);
-      E.lf[2 * n + 1].setAttribute('transform', `translate(${r2(qx)} ${r2(qy)}) rotate(-148) scale(${r2(sc)}) translate(3 0)`);
+      const t = .24 + .2 * n, tl = t - .05, a = qd(t), b = qd(tl);
+      E.lf[2 * n].setAttribute('display', 'inline'); E.lf[2 * n + 1].setAttribute('display', 'inline');
+      E.lf[2 * n].setAttribute('transform', `translate(${r2(a[0])} ${r2(a[1])}) rotate(-32) scale(${r2(lk)}) translate(3 0)`);
+      E.lf[2 * n + 1].setAttribute('transform', `translate(${r2(b[0])} ${r2(b[1])}) rotate(-148) scale(${r2(lk)}) translate(3 0)`);
     }
-    E.rbFl.setAttribute('transform', `translate(0 ${r2(-H)})`);
-    const d = 1.1 + 2.7 * b, rx = .5 + 1.35 * b, ry = .9 + 2.1 * b;
-    E.pt.forEach(e => { e.setAttribute('display', b > 0 ? 'inline' : 'none'); e.setAttribute('cy', r2(-d)); e.setAttribute('rx', r2(rx)); e.setAttribute('ry', r2(ry)); });
-    E.rbFc.setAttribute('display', b > 0 ? 'inline' : 'none'); E.rbFc.setAttribute('r', r2(.7 + 1.3 * b));
-    E.rbBud.setAttribute('display', b > 0 ? 'none' : 'inline'); E.rbBud.setAttribute('r', r2(.5 + 1.6 * clamp(p / .4, 0, 1)));
+  }
+  function plantFlowers(now, wl, pulse){
+    const ts = now / 1000, b0 = clamp(.82 + .18 * PG.pe, 0, 1);
+    FD.forEach((f, k) => {
+      const sway = Math.sin(ts * 1.3 + k * 1.7) * 2.4, open = clamp(b0 * (1 - .55 * wl) + .18 * pulse, .25, 1.08);
+      const sc = (.72 + .28 * PG.pe) * f.s * (1 + .12 * pulse), y = f.py + 2.4 * wl;
+      FW[k][0] = PX + f.px; FW[k][1] = PY + y;
+      tf(E['rbFH' + k], 'fh' + k, `translate(${r2(f.px)} ${r2(y)}) rotate(${r2(sway + f.dr * wl)}) scale(${r2(sc)})`);
+      tf(E['rbFP' + k], 'fp' + k, `rotate(${r2(pulse * 7 * Math.sin(ts * 9 + k))}) scale(${r2(open)})`);
+      at(E['rbFB' + k], 'fb' + k, 'opacity', r2(clamp(1 - open * 1.5, 0, 1)));
+    });
   }
   function plantAt(P, t){
     if (t <= P.tg0) return P.pPrev;
@@ -1767,27 +1914,88 @@ var RB = (function(){
     if (P.reset) return q < .4 ? P.pPrev * (1 - q / .4) : P.pNew * ((q - .4) / .6);
     return lerp(P.pPrev, P.pNew, q);
   }
+  /* thirsty before the water (heads droop), perky and glowing after it */
+  function plantEnv(P, t){
+    let wl;
+    if (t < P.tg0) wl = .7 * Math.pow(clamp((t - P.t0) / (P.tg0 - P.t0), 0, 1), 1.4);
+    else wl = .7 * (1 - ease(clamp((t - P.tg0 - .25) / (P.tg1 - P.tg0 + .9), 0, 1)));
+    return { wl: wl, pulse: Math.sin(Math.PI * clamp((t - P.tg0 - .3) / (P.tg1 - P.tg0 + 1), 0, 1)) };
+  }
+  function life(now, wl){
+    const ts = now / 1000;
+    E.bee.forEach((b, j) => {
+      const f = FW[j ? 2 : 0], ph = j * 2.4, vis = wl < .35;
+      show(b.g, 'bee' + j, vis); if (!vis) return;
+      tf(b.g, 'bg' + j, `translate(${r2(f[0] + 7.5 * Math.sin(.85 * ts + ph))} ${r2(f[1] - 2.6 + 3.4 * Math.sin(1.7 * ts + ph))}) scale(${Math.cos(.85 * ts + ph) >= 0 ? 1 : -1} 1)`);
+      tf(b.w, 'bw' + j, `scale(1 ${r2(.55 + .45 * Math.sin(ts * 55 + j))})`);
+    });
+  }
+  function notes(R, now){
+    for (let j = 0; j < 3; j++){
+      const ph = (now / 1000 * .4 + j / 3) % 1, g = E.nt[j];
+      tf(g, 'nx' + j, `translate(${r2(R.x - 3 + (j - 1) * 3.2 + Math.sin(ph * 6.3 + j) * 1.3)} ${r2(R.y - 15 - ph * 13)})`);
+      at(g, 'no' + j, 'opacity', r2(Math.sin(Math.PI * ph))); show(g, 'ns' + j, true);
+    }
+  }
 
   /* ---- fallen pieces + effects ---- */
   const PK = {};
   function setPiece(j, p, vis, x, y, r, s){
     const el = E.pc[j];
     if (!vis){ show(el, 'pv' + j, false); return; }
-    const key = p.i + p.k + p.tb;
-    if (PK[j] !== key){ PK[j] = key; el.setAttribute('points', SP[p.k]); el.setAttribute('fill', (p.i < 2 ? COLH : COLM)[p.k]); }
-    const c = CEN[p.k];
-    el.setAttribute('transform', `translate(${r2(x)} ${r2(y)}) rotate(${r2(r)}) scale(${r2(DS * s)}) translate(${r2(-c[0])} ${r2(-c[1])})`);
+    if (PK[j] !== p){ PK[j] = p; el.setAttribute('points', p.pts); el.setAttribute('fill', p.col); }
+    el.setAttribute('transform', `translate(${r2(x)} ${r2(y)}) rotate(${r2(r)}) scale(${r2(DS * s)})`);
     show(el, 'pv' + j, true);
   }
-  function fxClear(){
-    E.fl.forEach((e, j) => show(e, 'fl' + j, false)); E.sk.forEach((e, j) => show(e, 'sk' + j, false)); E.wt.forEach((e, j) => show(e, 'wt' + j, false));
+  function pieceRest(p, tau){
+    if (tau < p.tl){ const u = tau / p.tl; return [p.wx0 + p.vx * tau, p.wy0 + p.vy0 * tau + .5 * p.g * tau * tau, lerp(p.r0, p.rr, u)]; }
+    const u = clamp((tau - p.tl) / .36, 0, 1); let y = p.yr;
+    if (u < 1){ if (u < .62){ const w = u / .62; y -= 4 * p.b1 * w * (1 - w); } else { const w = (u - .62) / .38; y -= 4 * p.b2 * w * (1 - w); } }
+    return [lerp(p.xl, p.xr, ease(u)), y, p.rr];
+  }
+  const hideAll = (arr, key) => arr.forEach((e, j) => show(e, key + j, false));
+  function fxClear(){ hideAll(E.fl, 'fl'); hideAll(E.sk, 'sk'); hideAll(E.wt, 'wt'); hideAll(E.ms, 'ms'); hideAll(E.st, 'st'); hideAll(E.cf, 'cf'); }
+
+  /* water leaving the rose of the watering can as a fine spray */
+  function spray(R, t){
+    const th = R.tilt * D2R, c = Math.cos(th), s = Math.sin(th), lx = 10 + 7.7 * c + 4 * s, ly = -12 + 7.7 * s - 4 * c;
+    const tip = wp(R, lx, ly), t2 = wp(R, lx + (.76 * c + .65 * s) * 3, ly + (.76 * s - .65 * c) * 3);
+    let dx = t2[0] - tip[0], dy = t2[1] - tip[1]; const l = Math.hypot(dx, dy) || 1; dx /= l; dy = dy / l + .6;
+    const l2 = Math.hypot(dx, dy); dx /= l2; dy /= l2;
+    const base = Math.atan2(dy, dx);
+    for (let j = 0; j < NW; j++){
+      const ph = t * 3.3 + j / NW, k = Math.floor(ph), u = ph - k, hs = j * 17 + k * 31, e = E.wt[j];
+      const ang = base + (hash(hs) - .5) * 1.0, sp = 5 + hash(hs + 1) * 12, tau = u * .64;
+      let x = tip[0] + Math.cos(ang) * sp * tau, y = tip[1] + Math.sin(ang) * sp * tau + 17 * tau * tau, r = .34 + hash(hs + 2) * .22, op = .95;
+      if (y > 60.4 && x > 9.4 && x < 22.6){ const o = y - 60.4; y = 60.4 + Math.min(o, .8) * .2; r += o * .25; op = Math.max(0, 1 - o * .45); }
+      else if (y > 66.3) op = 0;
+      if (op < .03){ show(e, 'wt' + j, false); continue; }
+      at(e, 'wx' + j, 'cx', r2(x)); at(e, 'wy' + j, 'cy', r2(y)); at(e, 'wr' + j, 'r', r2(r)); at(e, 'wo' + j, 'opacity', r2(op)); show(e, 'wt' + j, true);
+    }
+    for (let j = 0; j < NM; j++){
+      const ph = t * 1.9 + j / NM, k = Math.floor(ph), u = ph - k, hs = j * 29 + k * 7 + 5, e = E.ms[j];
+      const ang = base + (hash(hs) - .5) * 1.5, sp = 3 + hash(hs + 1) * 7, tau = u * .9;
+      at(e, 'mx' + j, 'cx', r2(tip[0] + Math.cos(ang) * sp * tau)); at(e, 'my' + j, 'cy', r2(tip[1] + Math.sin(ang) * sp * tau + 9 * tau * tau));
+      at(e, 'mr' + j, 'r', r2(.8 + u * 1.2)); at(e, 'mo' + j, 'opacity', r2(.24 * (1 - u))); show(e, 'ms' + j, true);
+    }
+  }
+  function sparkles(t, P){
+    const t0 = P.tg0 + .4, t1 = P.tg1 + 1.6;
+    for (let j = 0; j < NS_; j++){
+      const e = E.st[j], u = (t - t0 - j * .12) / .9;
+      if (t < t0 || t > t1 || u < 0 || u > 1){ show(e, 'st' + j, false); continue; }
+      const k = j % 4, f = FW[k], rad = 6.4 * FD[k].s * (.72 + .28 * PG.pe) * (.85 + .3 * hash(j)), a = j * 2.4 + 1;
+      tf(e, 'sx' + j, `translate(${r2(f[0] + Math.cos(a) * rad)} ${r2(f[1] + Math.sin(a) * rad - u * 2)}) scale(${r2(Math.sin(Math.PI * u) * (.7 + .5 * hash(j + 9)))})`); show(e, 'st' + j, true);
+    }
   }
 
-  function render(P, t){
-    const R = robotAt(P, t);
-    applyRobot(R); show(E.rbZ, 'z', false);
+  function render(P, t, B){
+    const now = B + t * 1000;
+    const R = robotAt(P, t, B);
+    applyRobot(R, now); swingApply(now);
+    for (let j = 0; j < 3; j++) show(E.nt[j], 'ns' + j, false);
     /* digits */
-    let sk = 0;
+    let sk = 0, cfD = -1, cfT = 0;
     for (let i = 0; i < 4; i++){
       const dg = P.dig[i];
       if (!dg) litStatic(i, P.dN[i]);
@@ -1798,14 +2006,19 @@ var RB = (function(){
           const c = CEN[s.k];
           if (t >= s.t1){
             on[s.k] = true;
-            if (t - s.t1 < .3 && sk < 8){ const u = (t - s.t1) / .3, e = E.sk[sk++]; at(e, 'skx' + sk, 'cx', r2(DX[i] + c[0] * DS)); at(e, 'sky' + sk, 'cy', r2(DY + c[1] * DS)); at(e, 'skr' + sk, 'r', r2(.8 + 3.2 * u)); at(e, 'sko' + sk, 'opacity', r2(1 - u)); show(e, 'sk' + (sk - 1), true); }
+            if (t - s.t1 < .3 && sk < 8){ const u = (t - s.t1) / .3, e = E.sk[sk]; at(e, 'skx' + sk, 'cx', r2(DX[i] + c[0] * DS)); at(e, 'sky' + sk, 'cy', r2(DY + c[1] * DS)); at(e, 'skr' + sk, 'r', r2(.8 + 3.2 * u)); at(e, 'sko' + sk, 'opacity', r2(1 - u)); show(e, 'sk' + sk, true); sk++; }
           } else if (t >= s.t0){
-            const e = ease((t - s.t0) / (s.t1 - s.t0)), H = wp(R, 7, -9);
-            const ox = (H[0] - (DX[i] + c[0] * DS)) / DS * (1 - e), oy = (H[1] - (DY + c[1] * DS)) / DS * (1 - e);
-            on[s.k] = `translate(${r2(ox)} ${r2(oy)}) translate(${c[0]} ${c[1]}) rotate(${r2(s.r * (1 - e))}) scale(${r2(.3 + .7 * e)}) translate(${-c[0]} ${-c[1]})`;
+            /* the segment comes out of the backpack, is carried by the hand and pressed into place */
+            const q = (t - s.t0) / (s.t1 - s.t0), hd = handPos(R), mo = wp(R, -8.2, -11.8), sx = DX[i] + c[0] * DS, sy = DY + c[1] * DS;
+            let x, y, sc, rot = s.r;
+            if (q < .3){ const e = ease(q / .3); x = lerp(mo[0], hd[0], e); y = lerp(mo[1], hd[1], e); sc = .32; }
+            else if (q < .72){ x = hd[0]; y = hd[1]; sc = lerp(.32, .6, (q - .3) / .42); }
+            else { const u = ease((q - .72) / .28); x = lerp(hd[0], sx, u); y = lerp(hd[1], sy, u) - 3 * Math.sin(Math.PI * u); sc = lerp(.6, 1, u); rot = s.r * (1 - u); }
+            on[s.k] = `translate(${r2((x - sx) / DS)} ${r2((y - sy) / DS)}) translate(${c[0]} ${c[1]}) rotate(${r2(rot)}) scale(${r2(sc)}) translate(${-c[0]} ${-c[1]})`;
           }
         });
         KEYS.forEach(k => setSeg(i, k, on[k] === undefined ? false : on[k]));
+        if (t >= dg.done && t - dg.done < 1.3){ cfD = i; cfT = t - dg.done; }
       }
       /* shock wave when the digit breaks */
       const f = E.fl[i];
@@ -1813,38 +2026,52 @@ var RB = (function(){
       else show(f, 'fl' + i, false);
     }
     for (; sk < 8; sk++) show(E.sk[sk], 'sk' + sk, false);
-    /* pieces */
-    const hand = wp(R, 4, -2), BIN = [BINX, 60.5];
+    /* confetti when a digit is finished */
+    for (let j = 0; j < NC; j++){
+      const e = E.cf[j];
+      if (cfD < 0){ show(e, 'cf' + j, false); continue; }
+      const v = CFV[j];
+      tf(e, 'cx' + j, `translate(${r2(DX[cfD] + 11.4 + v[0] * cfT)} ${r2(DY + 19 + v[1] * cfT + 34 * cfT * cfT)}) rotate(${r2(v[2] * cfT)})`);
+      at(e, 'co' + j, 'opacity', r2(1 - cfT / 1.3)); show(e, 'cf' + j, true);
+    }
+    /* shards: fall, bounce, get swept into the bag, get tipped into the bin */
+    const mouth = bagMouth(R), BIN = [BINX, 59.6], np = P.pcs.length;
+    let inBag = 0;
     P.pcs.forEach((p, j) => {
       const tau = t - p.tb;
       if (tau < 0) return setPiece(j, p, false);
-      if (t < p.pk0){
-        if (tau < p.tl){ const u = tau / p.tl; return setPiece(j, p, true, p.wx0 + p.vx * tau, p.wy0 + p.vy0 * tau + .5 * p.g * tau * tau, lerp(p.r0, p.rr, u), 1); }
-        const u = (tau - p.tl) / .28;
-        return setPiece(j, p, true, p.xr, p.yr - (u < 1 ? 2.2 * 4 * u * (1 - u) : 0), p.rr, 1);
-      }
-      if (t < p.pk1){ const q = ease((t - p.pk0) / (p.pk1 - p.pk0)); return setPiece(j, p, true, lerp(p.xr, hand[0], q), lerp(p.yr, hand[1], q), lerp(p.rr, 0, q), 1 - .5 * q); }
-      if (t >= p.dp0 && t < p.dp1){ const u = (t - p.dp0) / (p.dp1 - p.dp0); return setPiece(j, p, true, lerp(hand[0], BIN[0], u), lerp(hand[1], BIN[1], u) - 10 * Math.sin(Math.PI * u), u * 360, .5 - .1 * u); }
+      if (t < p.pk0){ const q = pieceRest(p, tau); return setPiece(j, p, true, q[0], q[1], q[2], 1); }
+      if (t < p.pk1){ const u = ease((t - p.pk0) / (p.pk1 - p.pk0)); return setPiece(j, p, true, lerp(p.xr, mouth[0], u), lerp(p.yr, mouth[1], u) - 3 * Math.sin(Math.PI * u), lerp(p.rr, p.rr + 90, u), 1 - .55 * u); }
+      if (t >= p.dp0 && t < p.dp1){ const u = (t - p.dp0) / (p.dp1 - p.dp0); return setPiece(j, p, true, lerp(mouth[0], BIN[0], u), lerp(mouth[1], BIN[1], u) - 9 * Math.sin(Math.PI * u), u * 360, .45 - .1 * u); }
+      if (t < p.dp0) inBag++;
       setPiece(j, p, false);
     });
-    for (let j = P.pcs.length; j < 28; j++) setPiece(j, null, false);
-    /* water */
-    const wat = t > P.tg0 - .1 && t < P.tg1;
-    if (wat){
-      const th = R.tilt * Math.PI / 180, tip = wp(R, 10 + 7 * Math.cos(th) + 3.6 * Math.sin(th), -12 + 7 * Math.sin(th) - 3.6 * Math.cos(th));
-      E.wt.forEach((e, j) => { const u = (t * 2.2 + j / 6) % 1; at(e, 'wx' + j, 'cx', r2(tip[0] + (15.6 - tip[0]) * u)); at(e, 'wy' + j, 'cy', r2(tip[1] + (61 - tip[1]) * u * u)); show(e, 'wt' + j, R.tilt > 8); });
-    } else E.wt.forEach((e, j) => show(e, 'wt' + j, false));
-    plantTo(plantAt(P, t));
+    for (let j = np; j < MAXP; j++) setPiece(j, null, false);
+    /* what is inside the rubbish bag */
+    if (R.tool === 'b'){
+      const n = inBag ? Math.min(BS, Math.max(1, Math.round(BS * inBag / np))) : 0;
+      for (let j = 0; j < BS; j++){
+        const on = j < n; show(E.bs[j], 'bs' + j, on);
+        if (on && np) at(E.bs[j], 'bc' + j + P.key, 'fill', P.pcs[Math.floor(j * (np - 1) / (BS - 1))].col);
+      }
+    }
+    /* water spray, rainbow, sparkles */
+    if (R.tilt > 6 && t < P.tg1 + .3) spray(R, t); else { hideAll(E.wt, 'wt'); hideAll(E.ms, 'ms'); }
+    at(E.rbRb, 'rb', 'opacity', r2(.5 * Math.sin(Math.PI * clamp((t - P.tg0 + .1) / (P.tg1 - P.tg0 + 1.4), 0, 1))));
+    plantShape(plantAt(P, t));
+    const env = plantEnv(P, t); plantFlowers(now, env.wl, env.pulse); life(now, env.wl);
+    sparkles(t, P);
   }
 
-  function renderIdle(d){
-    const dN = digs(d), s = d.getSeconds();
+  function renderIdle(now){
+    const d = new Date(now), dN = digs(d);
     for (let i = 0; i < 4; i++) litStatic(i, dN[i]);
-    applyRobot(LYING);
-    for (let j = 0; j < 28; j++) setPiece(j, null, false);
-    fxClear(); plantTo((d.getMinutes() + 1) / 60);
-    show(E.rbZ, 'z', true);
-    const n = 1 + s % 3; show(E.rbZ0, 'z0', n >= 1); show(E.rbZ1, 'z1', n >= 2); show(E.rbZ2, 'z2', n >= 3);
+    swingApply(now);
+    const R = seated(now); applyRobot(R, now);
+    for (let j = 0; j < MAXP; j++) setPiece(j, null, false);
+    fxClear(); show(E.rbBag, 'tb', false);
+    at(E.rbRb, 'rb', 'opacity', 0);
+    plantShape((d.getMinutes() + 1) / 60); plantFlowers(now, 0, 0); life(now, 0); notes(R, now);
   }
 
   /* ---- which minute change is active right now? ---- */
@@ -1865,19 +2092,15 @@ var RB = (function(){
     return null;
   }
 
-  /* ---- loop: runs only while the robot is busy ---- */
+  /* ---- loop: the swing, the bees and the robot are always moving while this design is on screen ---- */
   let on = false, raf = 0, lastTs = 0;
+  function frame(){ const now = Date.now(), c = cycleFor(now); if (c) render(c.P, (now - c.B) / 1000, c.B); else renderIdle(now); }
   function loop(ts){
     raf = 0; if (!on || document.hidden) return;
-    const now = Date.now(), c = cycleFor(now);
-    if (!c){ renderIdle(new Date(now)); return; }
-    if (ts - lastTs >= 33){ lastTs = ts; render(c.P, (now - c.B) / 1000); }
+    if (ts - lastTs >= 33){ lastTs = ts; frame(); }
     raf = requestAnimationFrame(loop);
   }
-  function renderNow(){
-    const now = Date.now(), c = cycleFor(now);
-    if (c){ render(c.P, (now - c.B) / 1000); if (!raf) raf = requestAnimationFrame(loop); } else renderIdle(new Date(now));
-  }
+  function renderNow(){ frame(); if (!raf) raf = requestAnimationFrame(loop); }
 
   /* ---- seconds ring around the whole display ---- */
   const rg = { svg: null, L: 0, last: 0 };
@@ -1888,15 +2111,16 @@ var RB = (function(){
     const d = `M${W / 2} ${i} H${W - i - R} A${R} ${R} 0 0 1 ${W - i} ${i + R} V${H - i - R} A${R} ${R} 0 0 1 ${W - i - R} ${H - i} H${i + R} A${R} ${R} 0 0 1 ${i} ${H - i - R} V${i + R} A${R} ${R} 0 0 1 ${i + R} ${i} H${W / 2}`;
     if (!rg.svg){
       view.insertAdjacentHTML('beforeend', '<svg class="rg"><defs><linearGradient id="rbGr" gradientUnits="userSpaceOnUse" y1="0" y2="0" x1="0"><stop offset="0" stop-color="#38d9ff"/><stop offset=".5" stop-color="#ff5fb0"/><stop offset="1" stop-color="#ffd45c"/></linearGradient></defs>' +
-        '<path class="tk" stroke="#fff" stroke-opacity=".28"/><path class="mj" stroke="#fff" stroke-opacity=".6"/><path class="gl pg" stroke="url(#rbGr)" stroke-opacity=".3" stroke-linecap="round"/><path class="pr pg" stroke="url(#rbGr)" stroke-linecap="round"/></svg><div class="rdot"></div>');
+        '<path class="tr" stroke="#06143f" stroke-opacity=".42"/><path class="tk" stroke="#fff" stroke-opacity=".5"/><path class="mj" stroke="#fff" stroke-opacity=".8"/><path class="gl pg" stroke="url(#rbGr)" stroke-opacity=".3" stroke-linecap="round"/><path class="pr pg" stroke="url(#rbGr)" stroke-linecap="round"/></svg><div class="rdot"></div>');
       rg.svg = view.querySelector('.rg'); rg.dot = view.querySelector('.rdot');
-      ['tk', 'mj', 'gl', 'pr'].forEach(c => rg[c] = rg.svg.querySelector('.' + c));
+      ['tr', 'tk', 'mj', 'gl', 'pr'].forEach(c => rg[c] = rg.svg.querySelector('.' + c));
     }
     rg.svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     rg.svg.querySelector('linearGradient').setAttribute('x2', W);
-    ['tk', 'mj', 'gl', 'pr'].forEach(c => rg[c].setAttribute('d', d));
+    ['tr', 'tk', 'mj', 'gl', 'pr'].forEach(c => rg[c].setAttribute('d', d));
     const L = rg.pr.getTotalLength(); rg.L = L;
     const s1 = rg.tk, s2 = rg.mj;
+    rg.tr.style.strokeWidth = (2.3 * u) + 'px';
     s1.style.strokeWidth = (.8 * u) + 'px'; s1.style.strokeDasharray = (.45 * u) + ' ' + (L / 60 - .45 * u); s1.style.strokeDashoffset = (.225 * u) + 'px';
     s2.style.strokeWidth = (1.6 * u) + 'px'; s2.style.strokeDasharray = (.7 * u) + ' ' + (L / 12 - .7 * u); s2.style.strokeDashoffset = (.35 * u) + 'px';
     rg.pr.style.strokeWidth = (1.1 * u) + 'px'; rg.gl.style.strokeWidth = (3 * u) + 'px';
@@ -1924,7 +2148,7 @@ var RB = (function(){
     if (!on) return;
     ringTick(d);
     E.rbCo.setAttribute('opacity', d.getSeconds() % 2 ? .4 : 1);
-    if (cycleFor(d.getTime())){ if (!raf) raf = requestAnimationFrame(loop); } else renderIdle(d);
+    if (!raf) raf = requestAnimationFrame(loop);
   }
   function showView(f){
     on = !!f;
@@ -1933,7 +2157,7 @@ var RB = (function(){
   }
   const rebuild = () => { if (on){ setTimeout(ringBuild, 120); setTimeout(ringBuild, 450); } };
   addEventListener('resize', rebuild); addEventListener('orientationchange', rebuild); addEventListener('fullscreenchange', rebuild);
-  return { tick: tick, show: showView, _plan: getPlan, _cycle: cycleFor, _render: render, _idle: renderIdle };
+  return { tick: tick, show: showView, _plan: getPlan, _cycle: cycleFor, _render: render, _idle: renderIdle, _amp: ampAt };
 })();
 
 batt();

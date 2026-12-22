@@ -585,12 +585,14 @@ body{font-family:'Noto Serif Bengali','Kalpurush','Siyam Rupali',serif}
 .g1{left:14px;top:142px;width:506px;height:140px;text-align:center;padding-top:4px}
 #gtime{font-size:86px;line-height:74px;font-weight:300;white-space:nowrap}#gtime i{font-style:normal;font-size:34px;opacity:.75;margin-left:8px}
 #gdate{font-size:24px;line-height:30px;margin-top:0}
-.g3{left:14px;top:296px;width:506px;height:290px;padding:12px 10px;text-align:center}
-#gmon{display:block;text-align:left;font-size:20px;line-height:26px;margin:0 6px 6px}
-#gcal span{float:left;width:14.28%;height:33px;line-height:31px;font-size:21px}
-#gcal .h{opacity:.75;font-size:18px}#gcal .t{background:#fff;box-shadow:0 0 0 1px #fff;color:#0a2236;border-radius:16px;height:31px;text-shadow:none;font-weight:700}
+.g3{left:14px;top:292px;width:506px;height:294px;padding:8px 10px;text-align:center}
+#gmon{display:block;text-align:center;font-size:18px;line-height:22px;margin:0 6px}
+#gcal span{float:left;width:14.28%;height:27px;line-height:27px;font-size:18px}
+#gcal .h{opacity:.75;font-size:16px}#gcal .t{background:#fff;color:#0a2236;border-radius:12px;text-shadow:none;font-weight:700}
+#ghol{clear:both;margin:0 6px;padding-top:5px;text-align:left;font-size:15px;line-height:20px}
+#ghol div{display:flex;white-space:nowrap}#ghol b{width:100px;font-weight:700}#ghol span{flex:1}#ghol em{font-style:normal;opacity:.7;font-size:13px}
 .g2{left:534px;top:142px;width:452px;height:444px}#gan{position:absolute;left:7px;top:3px;width:436px;height:436px}
-@media (orientation:portrait){#gst{width:560px;height:1152px;margin:-576px 0 0 -280px}.g4{width:532px}.g4 .gr{font-size:17px}.gr em{display:block;margin:0;line-height:16px}.g1{width:532px}.g2{left:14px;top:296px;width:532px;height:532px}#gan{left:5px;top:5px;width:520px;height:520px}.g3{left:14px;top:842px;width:532px}}
+@media (orientation:portrait){#gst{width:560px;height:1190px;margin:-595px 0 0 -280px}.g4{width:532px}.g4 .gr{font-size:17px}.gr em{display:block;margin:0;line-height:16px}.g1{width:532px}.g2{left:14px;top:296px;width:532px;height:532px}#gan{left:5px;top:5px;width:520px;height:520px}.g3{top:842px;width:532px;height:334px}}
 </style>
 </head>
 <body>
@@ -1065,7 +1067,7 @@ body{font-family:'Noto Serif Bengali','Kalpurush','Siyam Rupali',serif}
 </section>
 <section class="view v21" data-name="রোবট ঘড়ি · সাদাকালো ই-পেপার" data-robot="bw1"></section>
 <section class="view v22" data-name="রোবট ঘড়ি · সাদাকালো এলসিডি" data-robot="bw2"></section>
-<section class="view v23" data-name="বৃষ্টিভেজা কাঁচ"><canvas id="gbg"></canvas><div id="gst"><div class="gc g1"><div id="gtime"></div><div id="gdate"></div></div><div class="gc g2"><svg id="gan" viewBox="-50 -50 100 100"></svg></div><div class="gc g3"><b id="gmon"></b><div id="gcal"></div></div><div class="gc g4"><div id="gfc"></div></div></div></section>
+<section class="view v23" data-name="বৃষ্টিভেজা কাঁচ"><canvas id="gbg"></canvas><div id="gst"><div class="gc g1"><div id="gtime"></div><div id="gdate"></div></div><div class="gc g2"><svg id="gan" viewBox="-50 -50 100 100"></svg></div><div class="gc g3"><b id="gmon"></b><div id="gcal"></div><div id="ghol"></div></div><div class="gc g4"><div id="gfc"></div></div></div></section>
 
 
 </div>
@@ -2694,14 +2696,32 @@ keepAwake();
     const n = h[0] === '#' ? [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)) : h.match(/[\d.]+/g).map(Number);
     return (.299 * n[0] + .587 * n[1] + .114 * n[2]) / 255;
   }
+  /* remember the original value so it can be restored without reloading (reload would leave full screen) */
+  const touched = new Set();
+  function put(el, a, v){
+    if (!el._o){ el._o = {}; el._s = {}; }
+    const c = el.getAttribute(a);
+    if (!(a in el._o) || c !== el._s[a]) el._o[a] = c;
+    el.setAttribute(a, v); el._s[a] = el.getAttribute(a); touched.add(el);
+  }
+  function restore(){
+    touched.forEach(el => {
+      for (const a in el._o){
+        if (el.getAttribute(a) !== el._s[a]) continue;
+        if (el._o[a] === null) el.removeAttribute(a); else el.setAttribute(a, el._o[a]);
+      }
+      el._o = el._s = null;
+    });
+    touched.clear();
+  }
   function paint(el){
     if (!el.getAttribute) return;
     const lcd = mode === 'bw2', ink = lcd ? '#1b1f13' : '#171612', paper = lcd ? '#b9c3a6' : '#cbccc8';
     const mid = lcd ? '#7f8a68' : '#8d8e89';
     const digit = /^rbS[0-3]/.test(el.id);
     if (el.tagName === 'text' || el.tagName === 'tspan'){
-      if (el.getAttribute('fill') !== ink) el.setAttribute('fill', ink);
-      if (el.getAttribute('stroke') !== 'none') el.setAttribute('stroke', 'none');
+      if (el.getAttribute('fill') !== ink) put(el, 'fill', ink);
+      if (el.getAttribute('stroke') !== 'none') put(el, 'stroke', 'none');
       return;
     }
     ATTR.forEach(a => {
@@ -2711,11 +2731,11 @@ keepAwake();
       if (digit) v = ink;
       else if (a === 'stroke') v = ink;
       else { const l = lum(o); v = l > .55 ? paper : l > .3 ? mid : ink; }
-      if (v !== o) el.setAttribute(a, v);
+      if (v !== o) put(el, a, v);
     });
     /* outline pale shapes so they read as a drawing */
     if (!digit && /^(path|circle|ellipse|polygon|rect)$/.test(el.tagName) && el.getAttribute('fill') === paper && !el.getAttribute('stroke')){
-      el.setAttribute('stroke', ink); el.setAttribute('stroke-width', '.35');
+      put(el, 'stroke', ink); put(el, 'stroke-width', '.35');
     }
   }
   const all = root => { paint(root); if (root.querySelectorAll) root.querySelectorAll('*').forEach(paint); };
@@ -2727,12 +2747,12 @@ keepAwake();
       const f = el.getAttribute('fill') || '';
       if (w <= 150 || f === 'none') return;
       const ref = f.indexOf('url(') === 0 && svg.querySelector('#' + f.replace(/^url\(["']?#|["']?\)$/g, ''));
-      if (!ref || ref.tagName !== 'pattern') el.setAttribute('fill-opacity', '.3');   /* keep scenery, only make it pale; patterns stay */
+      if (!ref || ref.tagName !== 'pattern') put(el, 'fill-opacity', '.3');   /* keep scenery, only make it pale; patterns stay */
     });
   }
   window.robotPaint = function(m){
     if (m === mode) return;
-    if (mode){ location.reload(); return; }   /* reload restores the original colours */
+    if (mode){ if (mo) mo.disconnect(); restore(); view.classList.remove(mode); mode = ''; }
     if (!m) return;
     mode = m;
     view.classList.add(m);
@@ -2790,6 +2810,24 @@ keepAwake();
     });
     el('gfc').innerHTML = h;
   }
+  /* holidays: Bangladesh gazette of 5 Nov 2026 (* = depends on moon sighting); add 2028 dates when published */
+  var HOL = [['2026-12-25','বড়দিন'],['2027-01-01','ইংরেজি নববর্ষ'],['2027-01-06','শবে মিরাজ*'],['2027-01-24','শবে বরাত*'],['2027-02-21','শহীদ ও মাতৃভাষা দিবস'],['2027-03-05','জুমাতুল বিদা'],['2027-03-07','শবে কদর*'],['2027-03-10','ঈদুল ফিতর*'],['2027-03-26','স্বাধীনতা দিবস'],['2027-04-14','বাংলা নববর্ষ'],['2027-05-01','মে দিবস'],['2027-05-17','ঈদুল আজহা*'],['2027-05-20','বুদ্ধপূর্ণিমা'],['2027-06-16','আশুরা*'],['2027-08-05','জুলাই গণ-অভ্যুত্থান দিবস'],['2027-08-15','ঈদে মিলাদুন্নবী*'],['2027-08-25','জন্মাষ্টমী'],['2027-10-10','বিজয়া দশমী'],['2027-11-07','বিপ্লব ও সংহতি দিবস'],['2027-12-14','শহীদ বুদ্ধিজীবী দিবস'],['2027-12-16','বিজয় দিবস'],['2027-12-25','বড়দিন']];
+  function holidays(d){
+    var today = new Date(d.getFullYear(), d.getMonth(), d.getDate()), h = '', c = 0;
+    HOL.forEach(function(x){
+      var p = x[0].split('-'), t = new Date(+p[0], p[1] - 1, +p[2]), n = Math.round((t - today) / 864e5);
+      if (n < 0 || c > 2) return; c++;
+      h += '<div><b>' + bn(+p[2]) + ' ' + MONTHS[p[1] - 1] + '</b><span>' + x[1] + '</span><em>' + (n === 0 ? 'আজ' : n === 1 ? 'আগামীকাল' : bn(n) + ' দিন বাকি') + '</em></div>';
+    });
+    el('ghol').innerHTML = h || 'নতুন বছরের ছুটির তালিকা যোগ করতে হবে';
+  }
+  /* stretch the calendar rows so the box has no empty strip at the bottom (5 or 6 week months) */
+  function fill(){
+    var list = el('ghol'), box = list.parentNode, cells = el('gcal').children, rows = Math.ceil(cells.length / 7), i;
+    for (i = 0; i < cells.length; i++) cells[i].style.height = cells[i].style.lineHeight = '';
+    var h = cells[0].offsetHeight + Math.floor((box.clientHeight - list.offsetTop - list.offsetHeight - 6) / rows);
+    for (i = 0; i < cells.length; i++) cells[i].style.height = cells[i].style.lineHeight = h + 'px';
+  }
   function turn(id, deg){ el(id).setAttribute('transform', 'rotate(' + deg + ')'); }
   function step(){
     if (!v.classList.contains('on') || document.hidden) return;
@@ -2798,10 +2836,11 @@ keepAwake();
       size = W + 'x' + H; paintBg(W, H);
       var st = el('gst'), k = Math.min(W / st.offsetWidth, H / st.offsetHeight);
       st.style.transform = st.style.webkitTransform = 'scale(' + k + ')';
+      key = '';
     }
     el('gtime').innerHTML = bn((h % 12 || 12) + ':' + pad(m) + ':' + pad(s)) + '<i>' + (h < 12 ? 'AM' : 'PM') + '</i>';
     turn('gh', (h % 12) * 30 + m / 2); turn('gm', m * 6 + s / 10); turn('gs', s * 6);
-    if (key !== d.toDateString()){ key = d.toDateString(); calendar(d); }
+    if (key !== d.toDateString()){ key = d.toDateString(); calendar(d); holidays(d); fill(); }
     if (seen !== WXD || !el('gfc').textContent){ seen = WXD; weather(); }
   }
   setInterval(step, 250);

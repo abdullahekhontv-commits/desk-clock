@@ -648,7 +648,7 @@ body{font-family:'Noto Serif Bengali','Kalpurush','Siyam Rupali',serif}
   </div>
 </section>
 
-<section class="view v6 sans" data-name="দেয়াল ফ্লিপ ক্যালেন্ডার">
+<section class="off v6 sans" style="display:none" data-name="দেয়াল ফ্লিপ ক্যালেন্ডার">
   <div class="wall">
     <div class="kd"><span class="flap" data-k="dsh"></span></div>
     <div class="kd"><span class="flap" data-k="dn"></span></div>
@@ -734,7 +734,7 @@ body{font-family:'Noto Serif Bengali','Kalpurush','Siyam Rupali',serif}
   <div class="xwl" data-k="ewl"></div>
 </section>
 
-<section class="view v13 ep" data-name="ই-পেপার · এজেন্ডা">
+<section class="off v13 ep" style="display:none" data-name="ই-পেপার · এজেন্ডা">
   <div class="xlf">
     <div class="xtm"><span class="xt" data-k="ehms"></span><span class="xap" data-k="ap"></span></div>
     <div class="xag" data-h="ag"></div>
@@ -766,7 +766,7 @@ body{font-family:'Noto Serif Bengali','Kalpurush','Siyam Rupali',serif}
   </div>
 </section>
 
-<section class="view v16 ep" data-name="ই-পেপার · বড় ঘড়ি">
+<section class="off v16 ep" style="display:none" data-name="ই-পেপার · বড় ঘড়ি">
   <div class="xtp">
     <div class="xtm"><span class="xt" data-k="ehm"></span><span class="xap" data-k="ap"></span></div>
     <div class="xwx"><span class="wi" data-h="ico"></span><div><div class="xwt" data-k="etp"></div><div class="xwc" data-k="ecw"></div></div></div>
@@ -2487,7 +2487,13 @@ var RB = (function(){
       const up = now >= sr && now <= ss, HY = 53;   /* 53 = disc just hidden behind the land (crest about 48) */
       let f, alt;
       if (up){ f = clamp((now - sr) / (ss - sr), 0, 1); alt = Math.sin(Math.PI * f);
-        const sx = arcX(f), sy = HY - (HY - (RV.top + 7)) * Math.pow(Math.max(0, alt), .75);
+        /* true height of the sun in degrees; horizon line = 0, top of the screen = 90 (straight overhead) */
+        const dn = (Date.UTC(2000, new Date(now).getMonth(), new Date(now).getDate()) - Date.UTC(2000, 0, 0)) / 864e5, g = 2 * Math.PI / 365 * (dn - 1);
+        const de = .006918 - .399912 * Math.cos(g) + .070257 * Math.sin(g) - .006758 * Math.cos(2 * g) + .000907 * Math.sin(2 * g);
+        const H = (now - (sr + ss) / 2) / 24e4 * D2R, la = LAT * D2R;
+        const deg = Math.asin(Math.sin(la) * Math.sin(de) + Math.cos(la) * Math.cos(de) * Math.cos(H)) / D2R;
+        alt = clamp(deg / 40, 0, 1);   /* also drives the colour */
+        const LAND = 49, sx = arcX(f), sy = LAND - (LAND - RV.top) * Math.max(0, deg) / 90 + 5.4 * clamp(1 - deg / 4, 0, 1);
         /* colour follows the height: red at the horizon, orange, golden, then pale yellow */
         const col = alt < .12 ? mix('#ff2d16', '#ff6a14', alt / .12) : alt < .3 ? mix('#ff6a14', '#ffb52e', (alt - .12) / .18) : mix('#ffb52e', '#fff6b0', (alt - .3) / .3);
         E.rbSunC.setAttribute('fill', col);   /* set every time, so nothing can leave it pale */
